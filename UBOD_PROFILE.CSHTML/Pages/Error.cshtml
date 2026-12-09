@@ -1,0 +1,19 @@
+@page
+@{
+    Layout = null;
+    Response.StatusCode = 500;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flight N°001 | Temporary interruption</title>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #171717; color: #f5f2e9; font: 16px/1.6 system-ui, sans-serif; }
+        main { max-width: 520px; padding: 32px; }
+        small, a { color: #f5c542; } h1 { line-height: 1.12; font-size: 2.4rem; }
+    </style>
+</head>
+<body><main><small>FLIGHT N°001 / SYSTEM NOTICE</small><h1>A temporary interruption.</h1><p>Something went wrong while loading the terminal. Please return to departure and try again.</p><a href="@Url.Content("~/")">← RETURN TO DEPARTURE</a></main></body>
+</html>

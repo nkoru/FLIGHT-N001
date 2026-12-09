@@ -1,0 +1,143 @@
+@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.BoardingGate>
+<section id="boarding-gates" class="bg-section">
+    <header class="bg-sign"><div><span class="bg-sign-icon" aria-hidden="true">↗</span><div><small>CHECKPOINT 05 / FLIGHT N°001</small><strong>BOARDING GATES</strong></div></div><span>GATES A01–A06</span></header>
+    <div class="bg-intro"><div><span class="bg-kicker">05 / FROM IDEAS TO REALITY</span><h2>Ideas are meant<br />to <em>take flight.</em></h2></div><p>Every project is a destination of its own. Choose a gate, collect your boarding pass and step aboard to discover what I have been building.</p></div>
+    <div class="bg-terminal">
+        <div class="bg-terminal-head"><span><i></i> PROJECT TERMINAL / N°001</span><span>01 SELECT · 02 PRINT · 03 SCAN · 04 BOARD</span></div>
+        <div class="bg-gate-list" aria-label="Choose a project">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var p = Model[i];
+                <button type="button" class="bg-gate bg-tone-@p.Tone" data-bg-gate="@i" data-bg-code="@p.Gate" data-bg-flight="@p.Flight" data-bg-name="@p.Name" data-bg-destination="@p.Code" data-bg-category="@p.Category" data-bg-status="@p.Status" aria-pressed="@(i == 0 ? "true" : "false")">
+                    <span class="bg-gate-no">@p.Gate</span><span class="bg-gate-text"><small>@p.Category</small><strong>@p.Name</strong><span class="bg-gate-status">● @p.Status</span></span><span aria-hidden="true" class="bg-gate-arrow">↗</span>
+                </button>
+            }
+        </div>
+        <div class="bg-stations">
+            <div class="bg-kiosk">
+                <div class="bg-station-label"><span>01 / SELF-SERVICE CHECK-IN</span><span>PRINT UNIT</span></div>
+                <div class="bg-machine">
+                    <div class="bg-machine-top"><span>FLIGHT N°001</span><i></i><i></i><i></i></div>
+                    <div class="bg-screen"><small>SELECTED DESTINATION</small><strong data-bg-screen-name>@Model[0].Name</strong><span data-bg-screen-meta>GATE @Model[0].Gate · @Model[0].Status</span><button type="button" data-bg-print>PRINT BOARDING PASS <span>↓</span></button></div>
+                    <div class="bg-machine-lower"><span>THERMAL TICKET PRINTER</span><div class="bg-slot"></div></div>
+                </div>
+                <div class="bg-ticket-well" data-bg-well>
+                    <div class="bg-ticket-empty" data-bg-empty><span>↓</span> YOUR TICKET WILL APPEAR HERE</div>
+                    <div class="bg-ticket" data-bg-ticket hidden>
+                        <div class="bg-ticket-brand"><b>✈ FLIGHT N°001</b><small>PROJECT PASS</small></div>
+                        <div class="bg-ticket-body"><small>DESTINATION</small><h3 data-bg-ticket-name></h3><div class="bg-ticket-route"><div><small>FROM</small><strong>IDEA</strong></div><span>✈</span><div><small>TO</small><strong data-bg-ticket-code></strong></div></div><div class="bg-ticket-meta"><div><small>GATE</small><b data-bg-ticket-gate></b></div><div><small>FLIGHT</small><b data-bg-ticket-flight></b></div><div><small>SEAT</small><b>01A</b></div></div></div>
+                        <div class="bg-ticket-stub"><div class="bg-barcode" aria-hidden="true"></div><button type="button" data-bg-scan>SCAN PASS &amp; BOARD →</button></div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-reader">
+                <div class="bg-station-label"><span>02 / BOARDING CONTROL</span><span>ACCESS UNIT</span></div>
+                <div class="bg-gate-scene" data-bg-scene>
+                    <div class="bg-overhead"><strong data-bg-door-number>@Model[0].Gate</strong><div><small>BOARDING GATE</small><span data-bg-door-status>AWAITING PASS</span></div><i></i></div>
+                    <div class="bg-door-frame"><div class="bg-jetbridge"><div class="bg-bridge-end">✈<small>PROJECT CABIN</small></div></div><div class="bg-door bg-door-left"><span>AUTHORIZED<br />PASSENGERS ONLY</span></div><div class="bg-door bg-door-right"><span>SCAN PASS<br />TO ENTER</span></div></div>
+                    <div class="bg-floor"></div><div class="bg-reader-post"><div class="bg-reader-display"><i></i><span data-bg-reader-text>READY</span></div><div class="bg-reader-slot"></div></div>
+                </div>
+                <p class="bg-reader-note" data-bg-message role="status" aria-live="polite">Choose a project and print your boarding pass.</p>
+            </div>
+        </div>
+        <div class="bg-terminal-foot"><span>SIMULATED BOARDING / PERSONAL PROJECTS</span><span>SEAT 01A · WINDOW</span></div>
+    </div>
+    <div class="bg-cabin" data-bg-cabin hidden>
+        <div class="bg-cabin-head"><div><span class="bg-kicker">03 / YOU ARE NOW ONBOARD</span><h3>Welcome to <span data-bg-cabin-name></span></h3></div><button type="button" data-bg-return>← RETURN TO GATES</button></div>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var p = Model[i];
+            <article class="bg-project bg-tone-@p.Tone" data-bg-project="@i" hidden>
+                <div class="bg-ife-layout">
+                    <div class="bg-seat-label"><span>01A / WINDOW SEAT</span><span>PERSONAL PROJECT COLLECTION</span></div>
+                    <div class="bg-seat-unit">
+                        <div class="bg-headrest"><span>FLIGHT <b>N°001</b></span></div>
+                        <div class="bg-seat-plastic">
+                            <div class="bg-monitor">
+                                <div class="bg-monitor-glass">
+                                    <div class="bg-ife-bar"><span>✈ &nbsp; N001 <b>ENTERTAINMENT</b></span><span>SEAT 01A</span></div>
+                                    <nav class="bg-ife-nav" aria-label="Entertainment menu">
+                                        <button type="button" data-bg-menu="0" aria-pressed="true">Overview</button>
+                                        <button type="button" data-bg-menu="1" aria-pressed="false">Gallery</button>
+                                        <button type="button" data-bg-menu="2" aria-pressed="false">Technology</button>
+                                        <button type="button" data-bg-menu="3" aria-pressed="false">My experience</button>
+                                    </nav>
+                                    <div class="bg-ife-content" data-bg-screen-content>
+                                        <div class="bg-ife-overview" data-bg-view="0">
+                                            <div class="bg-project-poster"><small>NOW SHOWING / @p.Category</small><strong>@p.Code</strong><span>FLIGHT @p.Flight · @p.Status</span></div>
+                                            <div class="bg-overview-copy"><small>PROJECT COLLECTION / @p.Gate</small><h4>@p.Name</h4><p>@p.Purpose</p><button type="button" data-bg-go-gallery>EXPLORE GALLERY →</button></div>
+                                        </div>
+                                        <div class="bg-ife-gallery" data-bg-view="1" hidden>
+                                            <div class="bg-gallery-display">
+                                                <div class="bg-gallery-placeholder" data-bg-placeholder><strong>@p.Code</strong><span>PROJECT GALLERY</span><small>Project screenshots to be added.</small></div>
+                                                @for (int j = 0; j < p.Screenshots.Length; j++)
+                                                {
+                                                    if (PortfolioEnvironment.WebRootFileProvider.GetFileInfo(p.Screenshots[j].TrimStart('~', '/')).Exists)
+                                                    {
+                                                        <img data-bg-photo="@j" src="@Url.Content(p.Screenshots[j])" alt="@p.Name — screenshot @(j + 1)" hidden />
+                                                    }
+                                                }
+                                            </div>
+                                            <div class="bg-gallery-controls"><button type="button" data-bg-prev aria-label="Previous screenshot">‹</button><span data-bg-photo-count>NO IMAGES</span><button type="button" data-bg-next aria-label="Next screenshot">›</button><button type="button" data-bg-expand>FULL VIEW ↗</button></div>
+                                        </div>
+                                        <div class="bg-ife-text" data-bg-view="2" hidden>
+                                            <small>TECHNOLOGY MANIFEST</small><h4>Technology onboard.</h4>
+                                            @if (p.Technologies.Length == 0)
+                                            {
+                                                <p>Technology details to be added from the original project.</p>
+                                            }
+                                            else
+                                            {
+
+                                                <ul>@foreach (var tech in p.Technologies) {
+                                                    <li>@tech</li>
+                                                }
+                                            </ul>
+                                        }
+                                    </div>
+                                    <div class="bg-ife-text" data-bg-view="3" hidden><small>DEVELOPMENT JOURNAL</small><h4>Behind the project.</h4><p>Project focus and learning areas:</p><ul>@foreach (var item in p.Highlights) {
+                                        <li>@item</li>
+                                    }
+                                </ul><p class="bg-journal-note">Personal contributions and lessons learned can be added to the project journal later.</p></div>
+                            </div>
+                            <div class="bg-ife-bottom"><span><i></i> IN FLIGHT</span><button type="button" data-bg-outside>LOOK OUTSIDE ↗</button></div>
+                        </div>
+                        <div class="bg-monitor-hardware"><span>N001</span><i></i><span aria-hidden="true">⏻</span></div>
+                    </div>
+                    <div class="bg-tray-table" aria-hidden="true"><div class="bg-table-latch"></div><span>FASTEN SEAT BELT WHILE SEATED</span></div>
+                    <div class="bg-fabric-pocket"><button type="button" class="bg-flight-leaflet" data-bg-manual-toggle aria-expanded="false"><small>FLIGHT @p.Flight / PROJECT BRIEF</small><strong>@p.Name</strong><span>TAKE OUT INFORMATION GUIDE ↗</span></button><div class="bg-pocket-lip" aria-hidden="true"></div></div>
+                </div>
+            </div>
+            <p class="bg-seat-hint">Select a screen menu or take the information guide from the seat pocket.</p>
+        </div>
+        <dialog class="bg-outside-dialog" data-bg-window aria-label="Aircraft window view">
+            <div class="bg-brief-head"><div><small>SEAT 01A / ABOVE THE CLOUDS</small><h4>Look outside.</h4></div><button type="button" data-bg-window-close aria-label="Return to entertainment">×</button></div>
+            <div class="bg-window-wall"><div class="bg-oval-frame"><div class="bg-oval-glass"><div class="bg-outside-fallback" data-bg-sky-fallback><span>ABOVE THE CLOUDS</span><small>Window photograph not installed.</small></div><img data-bg-outside-photo src="@Url.Content("~/assets/images/cabin-outside.jpg")" alt="View outside an aircraft window" hidden /><div class="bg-oval-shade" data-bg-shutter></div></div></div></div>
+            <div class="bg-outside-controls"><button type="button" data-bg-shade aria-pressed="false">LOWER SHADE ↓</button><button type="button" data-bg-window-back>← RETURN TO SCREEN</button></div>
+        </dialog>
+        <dialog class="bg-brief-dialog" data-bg-brief aria-label="Project information">
+            <div class="bg-brief-head"><div><small>SEAT POCKET / FLIGHT @p.Flight</small><h4>@p.Name</h4></div><button type="button" data-bg-manual-close aria-label="Close project brief">×</button></div>
+            <div class="bg-manual-tabs" aria-label="Project information"><button type="button" data-bg-tab="0" aria-pressed="true">01 / PURPOSE</button><button type="button" data-bg-tab="1" aria-pressed="false">02 / HIGHLIGHTS</button><button type="button" data-bg-tab="2" aria-pressed="false">03 / STACK</button></div>
+            <div class="bg-manual-content" data-bg-panel="0"><small>MISSION BRIEF</small><h4>Why this project?</h4><p>@p.Purpose</p></div>
+            <div class="bg-manual-content" data-bg-panel="1" hidden><small>ONBOARD FEATURES</small><h4>What it explores.</h4><ul>@foreach (var item in p.Highlights) {
+                <li>@item</li>
+            }
+        </ul></div>
+        <div class="bg-manual-content" data-bg-panel="2" hidden><small>TECHNOLOGY MANIFEST</small><h4>Built with.</h4>@if (p.Technologies.Length == 0) {
+            <p>Technology details to be added from the original project.</p>
+        } else
+        {
+
+            <ul>@foreach (var tech in p.Technologies) {
+                <li>@tech</li>
+            }
+        </ul>
+    }
+</div>
+</dialog>
+<dialog class="bg-gallery-dialog" data-bg-gallery aria-label="Project screenshot"><div class="bg-brief-head"><h4>@p.Name / Gallery</h4><button type="button" data-bg-gallery-close aria-label="Close screenshot">×</button></div><img data-bg-enlarged alt="" /></dialog>
+</article>
+        }
+</div>
+<div class="bg-next"><span>UP NEXT / CHECKPOINT 06</span><strong>TRAVEL STAMPS</strong><span>↓</span></div>
+</section>

@@ -1,0 +1,21 @@
+.vs/
+**/bin/
+**/obj/
+**/App_Data/
+**/*.jsonl
+*.user
+*.suo
+*.pubxml.user
+*.pfx
+*.p12
+.env
+.env.*
+
+# Private exports
+N001-passenger-feedback*.csv
+
+# Local deployment / private exports
+**/secrets.json
+**/N001-passenger-feedback*.csv
+**/TestResults/
+/pages-output/

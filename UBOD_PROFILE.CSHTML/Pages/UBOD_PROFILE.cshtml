@@ -1,0 +1,702 @@
+@page "/"
+@model UBOD_PROFILE.CSHTML.Pages.UBOD_PROFILEModel
+
+@{
+    ViewData["Title"] = "Destination: Nikol";
+    Layout = "_TerminalLayout";
+}
+
+<!-- SYSTEM INITIALIZATION -->
+
+<div id="flight-loader" class="flight-loader" hidden>
+
+    <div class="loader-content">
+
+        <div class="loader-brand">
+            FLIGHT <span>N°001</span>
+        </div>
+
+        <p class="loader-subtitle">
+            PERSONAL PORTFOLIO EXPERIENCE
+        </p>
+
+        <div class="loader-information">
+
+            <p>01 — Establishing terminal connection</p>
+            <p>02 — Retrieving traveler information</p>
+            <p>03 — Preparing your itinerary</p>
+            <p>04 — Opening boarding gate</p>
+
+        </div>
+
+        <div class="loader-track">
+            <div id="loader-progress"></div>
+        </div>
+
+        <div class="loader-footer">
+
+            <span id="loader-percentage">0%</span>
+
+            <button type="button" id="skip-loader">
+                SKIP INTRO ↗
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TERMINAL HEADER -->
+
+<header class="terminal-header" id="top">
+
+    <a href="#top" class="flight-brand">
+
+        <svg viewBox="0 0 24 24"
+             width="28"
+             height="28"
+             aria-hidden="true">
+
+            <path fill="currentColor"
+                  d="M21 16v-2l-8-5V3.5a1.5
+            1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19
+            l-2 1.5V22l3.5-1 3.5 1v-1.5L13
+            19v-5.5z" />
+
+        </svg>
+
+        <span>FLIGHT N°001</span>
+
+    </a>
+
+    <div class="terminal-location">
+
+        <span>CEB, PHILIPPINES</span>
+
+        <time id="terminal-clock">
+            PHT
+        </time>
+
+    </div>
+
+    <a href="#journey" class="header-link">
+        EXPLORE PORTFOLIO ↗
+    </a>
+
+</header>
+
+
+<!-- WELCOME TERMINAL -->
+
+<section id="welcome-terminal" class="welcome-terminal">
+
+    <div class="welcome-content">
+
+        <div class="welcome-label">
+
+            <span class="status-light"></span>
+
+            NOW BOARDING / PERSONAL PORTFOLIO
+
+        </div>
+
+        <div class="hero-flight-number">
+            FLIGHT N°001 — EST. 2026
+        </div>
+
+        <h1 class="welcome-heading">
+
+            EVERY LIFE<br />
+
+            IS A <span>JOURNEY.</span>
+
+        </h1>
+
+        <div class="welcome-introduction">
+
+            <h2>Destination: Nikol.</h2>
+
+            <p>
+                Welcome aboard. I'm Nikol Ubod, an
+                Information Technology student exploring
+                software development, design, and the
+                possibilities of technology.
+            </p>
+
+            <p>
+                This is more than a portfolio.
+                It's a journey through the experiences,
+                ideas, achievements, and ambitions
+                that make me who I am.
+            </p>
+
+        </div>
+
+        <div class="welcome-actions">
+
+            <button type="button"
+                    id="open-boarding-pass"
+                    class="primary-button">
+
+                GET YOUR BOARDING PASS
+
+                <span>↗</span>
+
+            </button>
+
+            <a href="#journey" class="secondary-link">
+                Skip to portfolio →
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FLIGHT VISUAL -->
+
+    <div class="flight-visual radar-v2">
+
+        <div class="visual-header">
+
+            <span class="radar-v2-live">FLIGHT INFORMATION SYSTEM</span>
+
+            <span class="radar-v2-figure">FIG. 001 / LIVE</span>
+
+        </div>
+
+        <div class="visual-coordinates">
+            CEB / PH<br />
+            PERSONAL AIRSPACE
+        </div>
+
+        <div class="route-art">
+
+            <svg viewBox="0 0 600 440"
+                 role="img"
+                 aria-label="Illustrated flight path from Cebu to Nikol's personal portfolio">
+
+                <defs>
+
+                    <pattern id="radar-grid"
+                             width="30"
+                             height="30"
+                             patternUnits="userSpaceOnUse">
+
+                        <path d="M30 0H0V30"
+                              fill="none"
+                              stroke="#F5F2E9"
+                              stroke-opacity=".09" />
+
+                    </pattern>
+
+                    <!-- Subtle optical glow; keep original brand colors. -->
+                    <radialGradient id="n001-radar-glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#86A18B" stop-opacity=".09" />
+                        <stop offset="100%" stop-color="#86A18B" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="n001-radar-beam" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#F5C542" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#F5C542" stop-opacity=".12" />
+                    </linearGradient>
+                    <filter id="n001-radar-halo" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="2.4" />
+                    </filter>
+                </defs>
+
+                <rect width="600"
+                      height="440"
+                      fill="url(#radar-grid)" />
+
+                <circle cx="300" cy="220" r="205" fill="url(#n001-radar-glow)" />
+
+                <g fill="none"
+                   stroke="#F5F2E9"
+                   stroke-opacity=".14">
+
+                    <circle cx="300" cy="220" r="70" />
+                    <circle cx="300" cy="220" r="130" />
+                    <circle cx="300" cy="220" r="190" />
+
+                    <path d="M300 0V440 M0 220H600" />
+
+                </g>
+
+                <!-- Instrument scale and softly rotating radar beam -->
+                <g aria-hidden="true" fill="none" stroke="#A7AE9F" stroke-opacity=".32">
+                    <path d="M300.0 22.0L300.0 14.0 M321.1 19.1L321.5 15.1 M342.0 22.4L342.8 18.5 M362.4 27.9L363.7 24.1 M382.2 35.5L383.8 31.8 M399.0 48.5L403.0 41.6 M418.7 56.6L421.1 53.3 M435.2 69.9L437.8 66.9 M450.1 84.8L453.1 82.2 M463.4 101.3L466.7 98.9 M471.5 121.0L478.4 117.0 M484.5 137.8L488.2 136.2 M492.1 157.6L495.9 156.3 M497.6 178.0L501.5 177.2 M500.9 198.9L504.9 198.5 M498.0 220.0L506.0 220.0 M500.9 241.1L504.9 241.5 M497.6 262.0L501.5 262.8 M492.1 282.4L495.9 283.7 M484.5 302.2L488.2 303.8 M471.5 319.0L478.4 323.0 M463.4 338.7L466.7 341.1 M450.1 355.2L453.1 357.8 M435.2 370.1L437.8 373.1 M418.7 383.4L421.1 386.7 M399.0 391.5L403.0 398.4 M382.2 404.5L383.8 408.2 M362.4 412.1L363.7 415.9 M342.0 417.6L342.8 421.5 M321.1 420.9L321.5 424.9 M300.0 418.0L300.0 426.0 M278.9 420.9L278.5 424.9 M258.0 417.6L257.2 421.5 M237.6 412.1L236.3 415.9 M217.8 404.5L216.2 408.2 M201.0 391.5L197.0 398.4 M181.3 383.4L178.9 386.7 M164.8 370.1L162.2 373.1 M149.9 355.2L146.9 357.8 M136.6 338.7L133.3 341.1 M128.5 319.0L121.6 323.0 M115.5 302.2L111.8 303.8 M107.9 282.4L104.1 283.7 M102.4 262.0L98.5 262.8 M99.1 241.1L95.1 241.5 M102.0 220.0L94.0 220.0 M99.1 198.9L95.1 198.5 M102.4 178.0L98.5 177.2 M107.9 157.6L104.1 156.3 M115.5 137.8L111.8 136.2 M128.5 121.0L121.6 117.0 M136.6 101.3L133.3 98.9 M149.9 84.8L146.9 82.2 M164.8 69.9L162.2 66.9 M181.3 56.6L178.9 53.3 M201.0 48.5L197.0 41.6 M217.8 35.5L216.2 31.8 M237.6 27.9L236.3 24.1 M258.0 22.4L257.2 18.5 M278.9 19.1L278.5 15.1" />
+                    <circle cx="300" cy="220" r="4" stroke-opacity=".65" />
+                </g>
+                <g class="radar-v2-sweep" aria-hidden="true">
+                    <path d="M300 220 L135.5 125 A190 190 0 0 1 300 30 Z"
+                          fill="url(#n001-radar-beam)" />
+                    <path d="M300 220 L235 41 A190 190 0 0 1 300 30 Z"
+                          fill="#F5C542" fill-opacity=".045" />
+                    <path d="M300 220 V30" stroke="#F5C542" stroke-opacity=".38" stroke-width="5"
+                          filter="url(#n001-radar-halo)" />
+                    <path d="M300 220 V30" stroke="#F5C542" stroke-opacity=".65" stroke-width="1" />
+                </g>
+
+                <path id="flight-path"
+                      d="M75 330 Q245 25 525 95"
+                      fill="none"
+                      stroke="#F5C542"
+                      stroke-width="2"
+                      stroke-dasharray="7 9" stroke-opacity=".62" />
+
+
+                <!-- Illuminated trace follows the existing 8-second flight. -->
+                <g class="radar-v2-trail" aria-hidden="true">
+                    <path d="M75 330 Q245 25 525 95" pathLength="100" fill="none"
+                          stroke="#F5C542" stroke-width="6" stroke-opacity=".45"
+                          stroke-dasharray="14 100" stroke-dashoffset="14" stroke-linecap="round"
+                          filter="url(#n001-radar-halo)">
+                        <animate attributeName="stroke-dashoffset" values="14;-86" dur="8s" repeatCount="indefinite" />
+                    </path>
+                    <path d="M75 330 Q245 25 525 95" pathLength="100" fill="none"
+                          stroke="#F5C542" stroke-width="2.4" stroke-dasharray="14 100"
+                          stroke-dashoffset="14" stroke-linecap="round">
+                        <animate attributeName="stroke-dashoffset" values="14;-86" dur="8s" repeatCount="indefinite" />
+                    </path>
+                </g>
+                <g aria-hidden="true" fill="none" stroke="#F5C542" stroke-width="1.2">
+                    <circle class="radar-v2-pulse" cx="75" cy="330" r="9" />
+                    <circle class="radar-v2-pulse radar-v2-pulse-alt" cx="75" cy="330" r="9" />
+                    <circle class="radar-v2-pulse radar-v2-destination" cx="525" cy="95" r="12" />
+                    <circle class="radar-v2-pulse radar-v2-destination-alt" cx="525" cy="95" r="12" />
+                </g>
+
+                <circle cx="75"
+                        cy="330"
+                        r="8"
+                        fill="#F5C542" />
+
+                <circle cx="525"
+                        cy="95"
+                        r="12"
+                        fill="none"
+                        stroke="#F5C542"
+                        stroke-width="2" />
+
+                <circle cx="525"
+                        cy="95"
+                        r="4"
+                        fill="#F5C542" />
+
+                
+                <g class="route-plane-motion">
+
+                    <!-- Follow the curved flight path -->
+
+                    <animateMotion dur="8s"
+                                   repeatCount="indefinite"
+                                   rotate="auto">
+
+                        <mpath href="#flight-path" />
+
+                    </animateMotion>
+
+                    <!-- Smooth departure and arrival -->
+
+                    <animate attributeName="opacity"
+                             values="0;1;1;0"
+                             keyTimes="0;0.07;0.93;1"
+                             dur="8s"
+                             repeatCount="indefinite" />
+
+                    <!-- Aircraft tracking brackets follow the airplane itself. -->
+                    <g class="radar-v2-lock" fill="none" stroke="#F5C542" stroke-width="1" stroke-opacity=".55" aria-hidden="true">
+                        <path d="M-30 -21 V-28 H-19 M19 -28 H30 V-21 M30 21 V28 H19 M-19 28 H-30 V21" />
+                    </g>
+
+                    <!-- Airplane illustration -->
+
+                    <g transform="rotate(90) scale(0.8)">
+
+                        <path id="flight-aircraft"
+                              fill="#F5F2E9"
+                              d="M0-30
+                        Q5-30 5-18
+                        L5-5 34 13 34 19
+                        5 10 5 25
+                        14 32 14 37
+                        0 33 -14 37
+                        -14 32 -5 25
+                        -5 10 -34 19
+                        -34 13 -5-5
+                        -5-18 Q-5-30 0-30Z" />
+
+                    </g>
+
+                </g>
+
+                <!-- Static alternative for reduced motion -->
+
+                <use href="#flight-aircraft"
+                     class="route-plane-static"
+                     transform="translate(273 119) rotate(62) scale(0.8)" />
+
+
+                <g fill="#F5F2E9"
+                   font-family="monospace"
+                   font-size="14">
+
+                    <text x="40" y="367">CEB</text>
+                    <text x="40" y="387" opacity=".5">
+                        ORIGIN
+                    </text>
+
+                    <text x="470" y="60">NKL</text>
+                    <text x="470" y="42" opacity=".5">
+                        DESTINATION
+                    </text>
+
+                </g>
+
+                <!-- Flight-cycle progress, synchronized with the aircraft. -->
+                <g class="radar-v2-progress" aria-hidden="true" font-family="monospace" font-size="9">
+                    <text x="570" y="369" fill="#A7AE9F" text-anchor="end" letter-spacing="1">ROUTE PROGRESS</text>
+                    <rect x="428" y="380" width="142" height="3" fill="#495149" />
+                    <rect x="428" y="380" width="0" height="3" fill="#F5C542">
+                        <animate attributeName="width" from="0" to="142" dur="8s" repeatCount="indefinite" />
+                    </rect>
+                    <text x="428" y="398" fill="#A7AE9F">CEB</text>
+                    <text x="570" y="398" fill="#A7AE9F" text-anchor="end">NKL</text>
+                </g>
+                <g fill="#A7AE9F" font-family="monospace" font-size="8" opacity=".6" aria-hidden="true">
+                    <text x="300" y="15" text-anchor="middle">000°</text>
+                    <text x="590" y="215" text-anchor="end">090°</text>
+                    <text x="300" y="435" text-anchor="middle">180°</text>
+                    <text x="10" y="215">270°</text>
+                </g>
+            </svg>
+
+        </div>
+
+        <div class="route-controls">
+
+            <button type="button"
+                    class="route-point active"
+                    data-route="origin"
+                    aria-pressed="true">
+
+                <strong>CEB</strong>
+                <small>THE BEGINNING</small>
+
+            </button>
+
+            <span class="route-arrow">⟶</span>
+
+            <button type="button"
+                    class="route-point"
+                    data-route="destination"
+                    aria-pressed="false">
+
+                <strong>NKL</strong>
+                <small>THE JOURNEY</small>
+
+            </button>
+
+        </div>
+
+        <p id="route-description" class="route-description">
+            Cebu, Philippines — where my journey begins.
+        </p>
+
+        <div class="visual-footer">
+
+            <span>ROUTE: CEB → NKL</span>
+
+            <span class="radar-v2-live">TRACKING ACTIVE</span>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- FLIGHT INFORMATION STRIP -->
+
+<div class="flight-information">
+
+    <div>
+        <small>FLIGHT</small>
+        <strong>N°001</strong>
+    </div>
+
+    <div>
+        <small>ORIGIN</small>
+        <strong>CEB</strong>
+    </div>
+
+    <div>
+        <small>DESTINATION</small>
+        <strong>NKL</strong>
+    </div>
+
+    <div>
+        <small>GATE</small>
+        <strong>01</strong>
+    </div>
+
+    <div>
+        <small>CLASS</small>
+        <strong>EXPLORER</strong>
+    </div>
+
+    <div class="flight-information-status">
+        <small>STATUS</small>
+        <strong>NOW BOARDING</strong>
+    </div>
+
+</div>
+
+
+<!-- NEXT CHECKPOINT -->
+
+<section id="journey" class="journey-section">
+
+    <div class="journey-marker">
+        01 / ARRIVAL AT THE PERSONAL TERMINAL
+    </div>
+
+    <h2>
+        Welcome <span id="traveler-name">aboard.</span>
+    </h2>
+
+    <p>
+        Every destination has a story.
+        Here, you'll discover the person behind
+        FLIGHT N°001 — my background, skills,
+        projects, achievements, and the future
+        I'm working towards.
+    </p>
+
+    <div class="next-checkpoint">
+
+        <span>UP NEXT</span>
+
+        <strong>IMMIGRATION &amp; PERSONAL PASSPORT</strong>
+
+        <span>↓</span>
+
+    </div>
+
+</section>
+
+<!-- IMMIGRATION AND PERSONAL PASSPORT -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_PersonalPassport.cshtml",
+    Model.Passport
+)
+
+<!-- FLIGHT HISTORY -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_FlightHistory.cshtml",
+    Model.FlightHistory
+)
+
+<!-- BAGGAGE CLAIM -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_BaggageClaim.cshtml",
+    Model.BaggageClaim
+)
+
+<!-- BOARDING GATES -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_BoardingGate.cshtml",
+    Model.BoardingGates
+)
+
+<!-- TRAVEL STAMPS -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_TravelStamps.cshtml",
+    Model.TravelStamps
+)
+
+<!-- OBSERVATION DECK -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_ObservationDeck.cshtml",
+    Model.ObservationDeck
+)
+
+<!-- FUTURE DESTINATIONS -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_FutureDestinations.cshtml",
+    Model.FutureDestinations
+)
+
+<!-- ARRIVAL HALL -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_ArrivalHall.cshtml",
+    Model.ArrivalHall
+)
+
+<!-- GLOBAL AIRPORT WAYFINDING -->
+@await Html.PartialAsync(
+    "~/Pages/Components/_AirportWayfinding.cshtml",
+    Model.ArrivalHall.Checkpoints
+)
+
+<!-- BOARDING PASS DIALOG -->
+
+<dialog id="boarding-dialog" class="boarding-dialog">
+
+    <div class="boarding-ticket">
+
+        <div class="ticket-header">
+
+            <span>✈ FLIGHT N°001</span>
+
+            <button type="button"
+                    id="close-boarding-pass"
+                    aria-label="Close boarding pass">
+                ×
+            </button>
+
+        </div>
+
+        <form class="ticket-body" id="check-in-form" method="post" asp-page="/UBOD_PROFILE" asp-page-handler="CheckIn">
+
+            <div class="ticket-label">
+                PERSONAL PORTFOLIO / BOARDING PASS
+            </div>
+
+            <label for="passenger-name">
+                PASSENGER NAME
+            </label>
+
+            <input asp-for="CheckIn.Name" id="passenger-name"
+                   type="text"
+                   maxlength="28"
+                   placeholder="Curious Traveler"
+                   autocomplete="off" />
+
+            <div class="ticket-route">
+
+                <div>
+                    <small>FROM</small>
+                    <strong>CEB</strong>
+                    <span>Cebu, Philippines</span>
+                </div>
+
+                <span class="ticket-plane">✈</span>
+
+                <div>
+                    <small>TO</small>
+                    <strong>NKL</strong>
+                    <span>Destination: Nikol</span>
+                </div>
+
+            </div>
+
+            <div class="ticket-details">
+
+                <div>
+                    <small>FLIGHT</small>
+                    <strong>N°001</strong>
+                </div>
+
+                <div>
+                    <small>GATE</small>
+                    <strong>01</strong>
+                </div>
+
+                <div>
+                    <small>SEAT</small>
+                    <strong>01A</strong>
+                </div>
+
+                <div>
+                    <small>CLASS</small>
+                    <strong>EXPLORER</strong>
+                </div>
+
+            </div>
+
+            <div class="ticket-barcode"
+                 aria-hidden="true">
+            </div>
+
+            <p class="ticket-reference">
+                N001 / PERSONAL EXPLORATION PASS
+            </p>
+
+            <button type="submit"
+                    id="proceed-boarding"
+                    class="board-button">
+
+                PROCEED TO BOARDING →
+
+            </button>
+
+            <p id="boarding-message"
+               aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+@section Scripts {
+
+    <script src="~/js/passenger-forms.js" asp-append-version="true"></script>
+
+    <script src="~/js/terminal.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/passport.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/flight-history.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/baggage-claim.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/boarding-gate.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/travel-stamps.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/observation-deck.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/future-destinations.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/arrival-hall.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/airport-wayfinding.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/flight-experience.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/frequent-flyer.js"
+            asp-append-version="true">
+    </script>
+
+    <script src="~/js/cabin-games.js"
+        asp-append-version="true">
+    </script>
+}

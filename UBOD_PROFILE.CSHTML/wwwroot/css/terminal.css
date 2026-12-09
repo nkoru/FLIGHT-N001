@@ -1,0 +1,1205 @@
+
+/* ========================================
+   DESTINATION: NIKOL
+   Global Design System
+   ======================================== */
+
+:root {
+    /* Brand Colors */
+    --carbon: #171717;
+    --ivory: #F5F2E9;
+    --signal: #F5C542;
+    --forest: #284637;
+    --grey: #9B9B91;
+    /* Supporting Colors */
+    --white: #FFFFFF;
+    --muted: #BDBDBD;
+    --border: #383838;
+    /* Typography */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 48px;
+    --space-xl: 96px;
+    /* Animation */
+    --transition: 250ms ease;
+}
+
+/* CSS Reset */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--carbon);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img, svg {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--signal);
+    color: var(--carbon);
+}
+
+/* Utility Classes */
+
+.mono {
+    font-family: var(--font-mono);
+}
+
+.text-signal {
+    color: var(--signal);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+.container {
+    width: min(92%, 1440px);
+    margin-inline: auto;
+}
+
+/* Initial Terminal Screen */
+
+.terminal-preview {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    text-align: center;
+}
+
+    .terminal-preview .terminal-code {
+        font-family: var(--font-mono);
+        color: var(--signal);
+        font-size: 12px;
+        letter-spacing: 4px;
+        margin-bottom: var(--space-md);
+    }
+
+    .terminal-preview h1 {
+        font-size: clamp(42px, 9vw, 120px);
+        letter-spacing: -0.06em;
+    }
+
+    .terminal-preview p {
+        color: var(--muted);
+        margin-top: var(--space-md);
+    }
+
+.terminal-status {
+    margin-top: var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status-light {
+    width: 8px;
+    height: 8px;
+    background: var(--signal);
+    border-radius: 50%;
+    animation: signal-pulse 1.5s infinite;
+}
+
+@keyframes signal-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .status-light {
+        animation: none;
+    }
+}
+
+
+/* ========================================
+   PHASE 04 — DEPARTURE EXPERIENCE
+   FLIGHT N°001
+   ======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #E0AE24;
+    outline-offset: 4px;
+}
+
+/* SYSTEM INITIALIZATION */
+
+.flight-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #111111;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    transition: opacity 350ms ease;
+}
+
+    .flight-loader.departed {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.loader-content {
+    width: min(100%, 600px);
+}
+
+.loader-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(40px, 8vw, 76px);
+    letter-spacing: -4px;
+}
+
+    .loader-brand span {
+        color: var(--signal);
+    }
+
+.loader-subtitle {
+    font-family: var(--font-mono);
+    color: var(--grey);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.loader-information {
+    margin: 36px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2.5;
+}
+
+.loader-track {
+    height: 4px;
+    background: #333;
+}
+
+#loader-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--signal);
+    transition: width 100ms linear;
+}
+
+.loader-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal);
+}
+
+#skip-loader {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+}
+
+
+/* TERMINAL HEADER */
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    padding: 20px 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.flight-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: -1px;
+}
+
+    .flight-brand svg {
+        color: var(--signal);
+    }
+
+.terminal-location {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--grey);
+}
+
+#terminal-clock {
+    color: var(--signal);
+}
+
+.header-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    transition: color var(--transition);
+}
+
+    .header-link:hover {
+        color: var(--signal);
+    }
+
+
+/* WELCOME TERMINAL */
+
+.welcome-terminal {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    min-height: 680px;
+}
+
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 6vw, 100px);
+}
+
+.welcome-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--signal);
+    margin-bottom: 45px;
+}
+
+    .welcome-label .status-light {
+        flex-shrink: 0;
+    }
+
+.hero-flight-number {
+    font-family: var(--font-mono);
+    color: var(--grey);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.welcome-heading {
+    font-size: clamp(48px, 5.8vw, 108px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.075em;
+}
+
+    .welcome-heading span {
+        color: var(--signal);
+    }
+
+.welcome-introduction {
+    max-width: 540px;
+    margin-top: 35px;
+    padding-left: 22px;
+    border-left: 2px solid var(--signal);
+}
+
+    .welcome-introduction h2 {
+        font-size: 25px;
+        letter-spacing: -1px;
+        margin-bottom: 15px;
+    }
+
+    .welcome-introduction p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+        margin-bottom: 12px;
+    }
+
+.welcome-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.primary-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--signal);
+    color: var(--carbon);
+    border: 1px solid var(--signal);
+    padding: 18px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+    .primary-button:hover {
+        background: var(--ivory);
+        border-color: var(--ivory);
+        transform: translateY(-3px);
+    }
+
+    .primary-button span {
+        font-size: 22px;
+        line-height: 1;
+    }
+
+.secondary-link {
+    font-size: 12px;
+    color: var(--grey);
+}
+
+    .secondary-link:hover {
+        color: var(--signal);
+    }
+
+
+/* FLIGHT VISUALIZATION */
+
+.flight-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #202520;
+    border-left: 1px solid #394139;
+    overflow: hidden;
+    padding: 28px;
+}
+
+.visual-header,
+.visual-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #A7AE9F;
+}
+
+.visual-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #495149;
+}
+
+.visual-coordinates {
+    position: absolute;
+    top: 90px;
+    left: 35px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.8;
+    color: #A7AE9F;
+}
+
+.route-art {
+    width: 100%;
+    margin-block: 15px;
+}
+
+    .route-art svg {
+        display: block;
+        width: 100%;
+    }
+
+.route-plane-static {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .route-plane-motion {
+        display: none;
+    }
+
+    .route-plane-static {
+        display: inline;
+    }
+}
+
+.route-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.route-point {
+    border: none;
+    background: transparent;
+    color: var(--ivory);
+    text-align: left;
+    padding: 6px;
+}
+
+    .route-point:last-child {
+        text-align: right;
+    }
+
+    .route-point strong {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: clamp(40px, 5vw, 75px);
+        line-height: 1;
+        letter-spacing: -4px;
+        transition: color var(--transition);
+    }
+
+    .route-point small {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #A7AE9F;
+    }
+
+    .route-point.active strong,
+    .route-point:hover strong {
+        color: var(--signal);
+    }
+
+.route-arrow {
+    color: var(--signal);
+    font-size: 32px;
+}
+
+.route-description {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    min-height: 55px;
+    padding: 15px 0;
+}
+
+.visual-footer {
+    padding-top: 18px;
+    border-top: 1px solid #495149;
+}
+
+
+/* FLIGHT INFORMATION BOARD */
+
+.flight-information {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+    .flight-information > div {
+        padding: 24px;
+        border-right: 1px solid var(--border);
+    }
+
+    .flight-information small {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--grey);
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+    }
+
+    .flight-information strong {
+        font-family: var(--font-mono);
+        font-size: clamp(13px, 1.4vw, 20px);
+        font-weight: 600;
+    }
+
+.flight-information-status {
+    background: var(--signal);
+    color: var(--carbon);
+}
+
+    .flight-information-status small {
+        color: #554918;
+    }
+
+
+/* NEXT CHECKPOINT */
+
+.journey-section {
+    background: var(--ivory);
+    color: var(--carbon);
+    min-height: 500px;
+    padding: clamp(40px, 8vw, 120px);
+}
+
+.journey-marker {
+    color: var(--forest);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+}
+
+.journey-section h2 {
+    font-size: clamp(45px, 7vw, 100px);
+    letter-spacing: -.07em;
+}
+
+    .journey-section h2 span {
+        color: var(--forest);
+    }
+
+.journey-section p {
+    max-width: 650px;
+    margin-top: 24px;
+    line-height: 1.9;
+    color: #54544D;
+}
+
+.next-checkpoint {
+    margin-top: 50px;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #C9C6BE;
+    border-bottom: 1px solid #C9C6BE;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+    .next-checkpoint strong {
+        margin-right: auto;
+    }
+
+    .next-checkpoint span {
+        color: var(--forest);
+    }
+
+
+/* BOARDING PASS */
+
+.boarding-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(92%, 560px);
+    max-height: 90vh;
+    border: none;
+    background: var(--ivory);
+    color: var(--carbon);
+    overflow: auto;
+}
+
+    .boarding-dialog::backdrop {
+        background: rgba(0, 0, 0, .8);
+        backdrop-filter: blur(8px);
+    }
+
+    .boarding-dialog[open] {
+        animation: ticket-appear 350ms ease;
+    }
+
+@keyframes ticket-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.ticket-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    background: var(--forest);
+    color: var(--ivory);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 21px;
+}
+
+#close-boarding-pass {
+    background: transparent;
+    border: none;
+    color: var(--ivory);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.ticket-body {
+    padding: 30px;
+}
+
+.ticket-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #77776C;
+    margin-bottom: 25px;
+}
+
+.ticket-body label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #626259;
+    letter-spacing: 2px;
+}
+
+#passenger-name {
+    width: 100%;
+    padding: 8px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #B9B9AF;
+    color: var(--carbon);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 30px;
+}
+
+.ticket-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+    .ticket-route > div:last-child {
+        text-align: right;
+    }
+
+    .ticket-route small,
+    .ticket-details small {
+        display: block;
+        font-family: var(--font-mono);
+        color: #77776C;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .ticket-route strong {
+        display: block;
+        font-family: var(--font-heading);
+        font-size: clamp(42px, 10vw, 70px);
+        letter-spacing: -4px;
+        line-height: 1.1;
+    }
+
+    .ticket-route span {
+        font-size: 11px;
+        color: #66665B;
+    }
+
+    .ticket-route .ticket-plane {
+        color: var(--forest);
+        font-size: 32px;
+    }
+
+.ticket-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 24px 0;
+    margin-top: 25px;
+    border-top: 1px dashed #A7A79A;
+    border-bottom: 1px dashed #A7A79A;
+}
+
+    .ticket-details strong {
+        font-family: var(--font-mono);
+        font-size: 14px;
+    }
+
+.ticket-barcode {
+    position: relative;
+    overflow: hidden;
+    height: 45px;
+    margin-top: 25px;
+    background: repeating-linear-gradient( 90deg, #171717 0px, #171717 2px, transparent 2px, transparent 5px, #171717 5px, #171717 9px, transparent 9px, transparent 12px );
+}
+
+    .ticket-barcode.scanning::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 4px;
+        background: #43B96A;
+        box-shadow: 0 0 12px #43B96A;
+        animation: scan-ticket 700ms linear forwards;
+    }
+
+@keyframes scan-ticket {
+    from {
+        left: 0;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+.ticket-reference {
+    margin-top: 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #77776C;
+}
+
+.board-button {
+    width: 100%;
+    border: none;
+    margin-top: 25px;
+    padding: 17px;
+    color: var(--ivory);
+    background: var(--forest);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+    .board-button:hover {
+        background: var(--carbon);
+    }
+
+    .board-button:disabled {
+        opacity: .65;
+        cursor: wait;
+    }
+
+#boarding-message {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
+    color: var(--forest);
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .welcome-terminal {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-content {
+        min-height: 580px;
+    }
+
+    .flight-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .route-art {
+        max-width: 650px;
+        margin-inline: auto;
+    }
+
+    .flight-information {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+        .flight-information > div {
+            border-bottom: 1px solid var(--border);
+        }
+}
+
+@media (max-width: 600px) {
+
+    .terminal-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .flight-brand {
+        font-size: 18px;
+    }
+
+    .terminal-location {
+        width: 100%;
+        order: 3;
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+    }
+
+    .header-link {
+        font-size: 9px;
+    }
+
+    .welcome-heading {
+        font-size: clamp(42px, 10vw, 65px);
+    }
+
+    .welcome-label {
+        font-size: 9px;
+        margin-bottom: 35px;
+    }
+
+    .welcome-content {
+        min-height: auto;
+        padding: 55px 24px;
+    }
+
+    .welcome-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .flight-visual {
+        padding: 18px;
+    }
+
+    .flight-information {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+        .flight-information > div {
+            padding: 20px;
+        }
+
+    .ticket-body {
+        padding: 22px;
+    }
+
+    .ticket-details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 18px;
+    }
+
+    .visual-header,
+    .visual-footer {
+        font-size: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .route-plane,
+    .boarding-dialog[open],
+    .ticket-barcode.scanning::after {
+        animation: none;
+    }
+
+    .flight-loader,
+    .primary-button,
+    #loader-progress {
+        transition: none;
+    }
+}
+
+
+/* ========================================
+   PHASE 05 — IMMIGRATION
+   ======================================== */
+
+.immigration-section {
+    background: #eae7dd;
+    color: var(--carbon);
+    padding: clamp(24px, 5vw, 80px);
+}
+
+.immigration-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--carbon);
+    color: var(--signal);
+    padding: 20px 28px;
+    margin-bottom: 60px;
+}
+
+.immigration-sign {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.immigration-icon {
+    border: 2px solid var(--signal);
+    padding: 8px 16px;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.immigration-sign small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.immigration-sign strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 4vw, 36px);
+    letter-spacing: -1px;
+}
+
+.immigration-gate {
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.immigration-content {
+    display: grid;
+    grid-template-columns: .85fr 1.4fr;
+    align-items: center;
+    gap: clamp(30px, 6vw, 90px);
+}
+
+.immigration-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--forest);
+}
+
+.immigration-intro h2 {
+    margin: 24px 0;
+    font-size: clamp(40px, 4.7vw, 76px);
+    line-height: 1;
+    letter-spacing: -.065em;
+}
+
+    .immigration-intro h2 span {
+        color: var(--forest);
+    }
+
+.immigration-intro p {
+    max-width: 460px;
+    color: #62635a;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.immigration-instruction {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 0;
+    border-bottom: 1px solid #c8c7bd;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+    .immigration-instruction span {
+        color: var(--forest);
+        font-weight: 700;
+    }
+
+
+/* Immigration responsive layout — the passport itself is in passport.css. */
+@media (max-width: 1100px) {
+    .immigration-content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .immigration-heading { padding: 15px; margin-bottom: 35px; }
+    .immigration-sign { gap: 12px; }
+    .immigration-sign small { font-size: 8px; letter-spacing: 0; }
+    .immigration-gate { font-size: 10px; }
+}
+
+
+/* FLIGHT N°001 — Radar refinement V2 */
+.flight-visual.radar-v2 {
+    background: radial-gradient(ellipse at 50% 42%, #2a352a 0%, #202520 55%, #1c221d 100%);
+}
+
+.radar-v2 .route-art {
+    position: relative;
+}
+
+.radar-v2 .radar-v2-figure {
+    color: var(--signal, #F5C542);
+}
+
+.radar-v2 .radar-v2-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .radar-v2 .radar-v2-live::before {
+        content: "";
+        display: inline-block;
+        flex: 0 0 6px;
+        width: 6px;
+        height: 6px;
+        background: #F5C542;
+        border-radius: 50%;
+        animation: n001-status-breathe 2.6s ease-in-out infinite;
+    }
+
+.radar-v2 .radar-v2-sweep {
+    transform-box: view-box;
+    transform-origin: 300px 220px;
+    animation: n001-sweep 13s linear infinite;
+    pointer-events: none;
+}
+
+.radar-v2 .radar-v2-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: n001-waypoint 3.2s ease-out infinite;
+    opacity: 0;
+}
+
+.radar-v2 .radar-v2-pulse-alt {
+    animation-delay: -1.6s;
+}
+
+.radar-v2 .radar-v2-destination {
+    animation-delay: -0.8s;
+}
+
+.radar-v2 .radar-v2-destination-alt {
+    animation-delay: -2.4s;
+}
+
+.radar-v2 .radar-v2-lock {
+    animation: n001-lock-breathe 3s ease-in-out infinite;
+}
+
+@keyframes n001-sweep {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes n001-waypoint {
+    0% {
+        transform: scale(1);
+        opacity: .7;
+    }
+
+    85%, 100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes n001-status-breathe {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 9px #F5C54285;
+    }
+
+    50% {
+        opacity: .4;
+        box-shadow: 0 0 2px #F5C54220;
+    }
+}
+
+@keyframes n001-lock-breathe {
+    0%,100% {
+        opacity: .8;
+    }
+
+    50% {
+        opacity: .4;
+    }
+}
+
+@media (max-width: 600px) {
+    .radar-v2 .radar-v2-live {
+        gap: 5px;
+    }
+
+    .radar-v2 .visual-coordinates {
+        font-size: 8px;
+        top: 66px;
+        left: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .radar-v2 .radar-v2-sweep, .radar-v2 .radar-v2-pulse,
+    .radar-v2 .radar-v2-trail, .radar-v2 .radar-v2-progress {
+        display: none;
+        animation: none;
+    }
+
+    .radar-v2 .radar-v2-live::before, .radar-v2 .radar-v2-lock {
+        animation: none;
+    }
+}

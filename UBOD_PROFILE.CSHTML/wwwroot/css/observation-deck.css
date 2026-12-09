@@ -1,0 +1,512 @@
+﻿/* FLIGHT N°001 — Checkpoint 07 / The Layover Lounge */
+.ll-section {
+    background: #eae7dd;
+    color: #24382d;
+    padding: clamp(20px,5vw,80px);
+    font-family: inherit
+}
+
+    .ll-section * {
+        box-sizing: border-box
+    }
+
+    .ll-section [hidden] {
+        display: none !important
+    }
+
+    .ll-section button {
+        font: inherit;
+        cursor: pointer
+    }
+
+        .ll-section button:focus-visible {
+            outline: 3px solid #edba42;
+            outline-offset: 5px
+        }
+
+.ll-sign {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #171717;
+    color: #f5c542;
+    padding: 20px 28px
+}
+
+.ll-sign-icon {
+    border: 2px solid currentColor;
+    padding: 5px 15px;
+    font-size: 32px;
+    line-height: 1.2
+}
+
+.ll-sign small, .ll-sign strong {
+    display: block
+}
+
+.ll-sign small, .ll-gate, .ll-kicker {
+    font-family: var(--font-mono,monospace);
+    font-size: 10px;
+    letter-spacing: 1.5px
+}
+
+.ll-sign strong {
+    font-family: var(--font-heading,Arial,sans-serif);
+    font-size: clamp(22px,3vw,36px);
+    letter-spacing: -.04em
+}
+
+.ll-gate {
+    margin-left: auto;
+    white-space: nowrap
+}
+
+.ll-intro {
+    display: grid;
+    grid-template-columns: 1.5fr .7fr;
+    align-items: end;
+    gap: 40px;
+    margin: clamp(36px,5vw,75px) 0 32px
+}
+
+.ll-kicker {
+    color: #5c705d
+}
+
+.ll-intro h2 {
+    font-family: var(--font-heading,Arial,sans-serif);
+    font-size: clamp(36px,5.7vw,82px);
+    letter-spacing: -.065em;
+    line-height: 1.02;
+    margin: 14px 0 0;
+    color: #171717
+}
+
+    .ll-intro h2 em {
+        font-style: normal;
+        color: #284637
+    }
+
+.ll-intro p, .ll-journal p {
+    font-size: clamp(13px,1.2vw,16px);
+    line-height: 1.8;
+    color: #566055;
+    margin: 0;
+    max-width: 58ch
+}
+
+.ll-lounge {
+    background: #27342b;
+    padding: 12px 12px 0;
+    box-shadow: 0 16px 30px #23352820;
+    border: 1px solid #3b4a3d
+}
+
+.ll-bar, .ll-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #c2c9b8;
+    font: 10px/1.5 var(--font-mono,monospace);
+    letter-spacing: 1px;
+    padding: 8px 10px 14px
+}
+
+    .ll-bar i {
+        display: inline-block;
+        background: #d8b676;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 5px;
+        box-shadow: 0 0 10px #e1be76
+    }
+
+.ll-caption {
+    padding: 14px 10px
+}
+
+    .ll-caption b {
+        color: #ebc475;
+        margin-left: 10px;
+        font-weight: 400;
+        white-space: nowrap
+    }
+
+.ll-scene {
+    position: relative;
+    aspect-ratio: 1200/650;
+    isolation: isolate;
+    background: #344638;
+    overflow: hidden
+}
+
+.ll-room {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+.ll-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.ll-object {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: auto;
+    aspect-ratio: 120/100;
+    transform: translate(-50%,-50%) rotate(var(--r,0deg));
+    border: 0;
+    padding: 0 !important;
+    background: none !important;
+    color: inherit;
+    filter: drop-shadow(3px 8px 4px #201b1655);
+    transition: transform .25s ease,filter .25s ease;
+    z-index: 2;
+    touch-action: manipulation;
+    overflow: visible
+}
+
+    .ll-object svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none
+    }
+
+    .ll-object:hover, .ll-object[aria-pressed=true], .ll-object:focus-visible {
+        z-index: 5;
+        transform: translate(-50%,calc(-50% - 8px)) rotate(0deg) scale(1.08);
+        filter: drop-shadow(3px 12px 6px #21180e88)
+    }
+
+    .ll-object[aria-pressed=true] {
+        filter: drop-shadow(0 0 3px #ffe2a0) drop-shadow(3px 12px 6px #21180e88)
+    }
+
+.ll-object-label {
+    position: absolute;
+    left: 50%;
+    bottom: -12%;
+    transform: translateX(-50%);
+    padding: 4px 7px;
+    color: #f7f0db;
+    background: #28392e;
+    font: 10px/1.2 var(--font-mono,monospace);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .15s;
+    pointer-events: none
+}
+
+.ll-object:hover .ll-object-label, .ll-object:focus-visible .ll-object-label, .ll-object[aria-pressed=true] .ll-object-label {
+    opacity: 1
+}
+
+.ll-object-pillow {
+    --x: 18.8%;
+    --y: 61%;
+    --w: 12%;
+    --r: -12deg
+}
+
+.ll-object-controller {
+    --x: 42.5%;
+    --y: 68%;
+    --w: 12.4%;
+    --r: 8deg
+}
+
+.ll-object-tablet {
+    --x: 48.5%;
+    --y: 55%;
+    --w: 14%;
+    --r: -12deg
+}
+
+.ll-object-menu {
+    --x: 83.7%;
+    --y: 70%;
+    --w: 10.5%;
+    --r: 12deg
+}
+
+.ll-object-photo {
+    --x: 73%;
+    --y: 59%;
+    --w: 10%;
+    --r: 10deg
+}
+
+.ll-object-headphones {
+    --x: 60.8%;
+    --y: 55.7%;
+    --w: 12.5%;
+    --r: 16deg
+}
+
+.ll-object-notebook {
+    --x: 61.3%;
+    --y: 77%;
+    --w: 15%;
+    --r: -7deg
+}
+
+.ll-object-letter {
+    --x: 73.8%;
+    --y: 77%;
+    --w: 12%;
+    --r: 8deg
+}
+
+.ll-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 16px;
+    border-bottom: 1px solid #b7bbae
+}
+
+    .ll-index button {
+        flex: 1 0 auto;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent !important;
+        padding: 12px 13px;
+        color: #52604e;
+        font-size: 12px;
+        text-align: left;
+        white-space: nowrap;
+        transition: color .2s,border-color .2s
+    }
+
+    .ll-index small {
+        font: 10px var(--font-mono,monospace);
+        color: #777d6d;
+        margin-right: 4px
+    }
+
+    .ll-index button:hover, .ll-index button[aria-pressed=true] {
+        color: #244b35;
+        border-bottom-color: #284637
+    }
+
+.ll-journal {
+    margin: 24px 0 0;
+    background: #f5f0e3;
+    border: 1px solid #c8c5b5;
+    min-height: 238px;
+    box-shadow: 0 7px 14px #332a1f09
+}
+
+.ll-welcome {
+    padding: 36px 40px
+}
+
+.ll-journal h3 {
+    font-family: Georgia,serif;
+    font-weight: 400;
+    font-size: clamp(27px,3vw,45px);
+    line-height: 1.13;
+    margin: 12px 0;
+    color: #284637;
+    letter-spacing: -.035em
+}
+
+.ll-story {
+    display: grid;
+    grid-template-columns: minmax(170px,.72fr) minmax(0,1.5fr);
+    animation: ll-reveal .35s ease both
+}
+
+.ll-story-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 235px;
+    padding: 24px 20px 38px;
+    background: radial-gradient(ellipse at 30% 15%,#e6dfc9,#c4c6b5);
+    overflow: hidden
+}
+
+    .ll-story-visual svg {
+        width: min(80%,210px);
+        filter: drop-shadow(4px 12px 6px #382e2233)
+    }
+
+    .ll-story-visual img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover
+    }
+
+    .ll-story-visual span {
+        position: absolute;
+        bottom: 10px;
+        left: 12px;
+        background: #eae7d9e8;
+        padding: 5px 7px;
+        font: 9px var(--font-mono,monospace);
+        letter-spacing: .8px;
+        color: #596656
+    }
+
+.ll-story-copy {
+    padding: clamp(20px,3vw,42px)
+}
+
+.ll-story-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #66725e;
+    font: 10px var(--font-mono,monospace);
+    text-transform: uppercase;
+    letter-spacing: 1px
+}
+
+    .ll-story-meta button {
+        border: 1px solid #b8beac;
+        background: transparent;
+        color: #52634f;
+        font: 10px var(--font-mono,monospace);
+        padding: 8px 10px;
+        white-space: nowrap
+    }
+
+        .ll-story-meta button:hover {
+            background: #284637;
+            color: #f5f0e3
+        }
+
+.ll-story-copy .ll-note {
+    font-family: Georgia,serif;
+    font-style: italic;
+    border-top: 1px solid #d3d1c0;
+    padding-top: 12px;
+    margin-top: 18px;
+    color: #65765c
+}
+
+.ll-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-top: 48px;
+    padding: 20px 0;
+    border-block: 1px solid #c1c4b6;
+    color: #284637;
+    font: 10px var(--font-mono,monospace);
+    letter-spacing: .7px
+}
+
+    .ll-footer strong {
+        font-weight: 500
+    }
+
+@keyframes ll-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media(max-width:760px) {
+    .ll-intro {
+        grid-template-columns: 1fr;
+        gap: 15px
+    }
+
+    .ll-sign {
+        padding: 14px;
+        gap: 10px
+    }
+
+        .ll-sign small, .ll-gate {
+            font-size: 8px;
+            letter-spacing: 0
+        }
+
+    .ll-sign-icon {
+        font-size: 22px;
+        padding: 5px 9px
+    }
+
+    .ll-lounge {
+        padding: 5px 5px 0
+    }
+
+    .ll-bar, .ll-caption {
+        font-size: 8px;
+        letter-spacing: 0;
+        padding: 9px 5px
+    }
+
+        .ll-caption b {
+            margin-left: 3px
+        }
+
+    .ll-index button {
+        flex: 1 0 23%;
+        padding: 12px 5px;
+        font-size: 11px;
+        white-space: normal
+    }
+
+    .ll-object-label {
+        display: none
+    }
+
+    .ll-story {
+        grid-template-columns: 1fr
+    }
+
+    .ll-story-visual {
+        min-height: 160px;
+        max-height: 210px
+    }
+
+        .ll-story-visual svg {
+            max-height: 140px
+        }
+
+    .ll-welcome {
+        padding: 24px
+    }
+
+    .ll-footer {
+        font-size: 8px;
+        letter-spacing: 0
+    }
+
+    .ll-object:hover, .ll-object[aria-pressed=true], .ll-object:focus-visible {
+        transform: translate(-50%,calc(-50% - 3px)) scale(1.05)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ll-section * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+}

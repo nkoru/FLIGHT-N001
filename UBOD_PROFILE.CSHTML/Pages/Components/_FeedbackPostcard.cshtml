@@ -1,0 +1,33 @@
+<section class="pf-postcard" aria-labelledby="pf-heading">
+    <div class="pf-postcard-intro">
+        <span class="ah-kicker">ARRIVALS / AIRMAIL SERVICE</span>
+        <div class="pf-postmark" aria-hidden="true"><span>CEB · NKL</span><b>✈</b><span>FLIGHT N°001</span></div>
+        <h3 id="pf-heading">A little note<br />from your journey.</h3>
+        <p>What did you enjoy? What could make the next flight better? Leave a postcard for your host.</p>
+        <small>Your feedback is saved on this site's server for the host, not published. A nickname is enough. Please don't include private information.</small>
+    </div>
+    <form id="feedback-postcard" class="pf-form" method="post" asp-page="/UBOD_PROFILE" asp-page-handler="Feedback">
+        <div class="pf-address"><span>TO: FLIGHT N°001</span><span>POSTAGE / PAID</span></div>
+        <label for="pf-name">FROM (OPTIONAL)</label>
+        <input id="pf-name" name="Feedback.Name" type="text" maxlength="28" placeholder="Anonymous traveler" autocomplete="off" />
+        <fieldset class="pf-rating">
+            <legend>HOW WAS YOUR FLIGHT?</legend>
+            <div class="pf-stars">
+                @for (var i = 1; i <= 5; i++)
+                {
+                    <label class="pf-star"><input type="radio" name="Feedback.Rating" value="@i" required /><span aria-hidden="true">★</span><small>@i</small></label>
+                }
+            </div>
+        </fieldset>
+        <label for="pf-message">YOUR MESSAGE</label>
+        <textarea id="pf-message" name="Feedback.Message" rows="4" minlength="3" maxlength="500" required placeholder="Dear flight crew..."></textarea>
+        <div class="pf-count" aria-hidden="true"><span id="pf-count">0</span>/500</div>
+        <button class="pf-send" type="submit">SEND POSTCARD <span aria-hidden="true">↗</span></button>
+        <p id="pf-status" role="status" aria-live="polite"></p>
+        <div id="pf-receipt" class="pf-receipt" hidden>
+            <span>✓ POSTMARKED / DELIVERED TO HOST</span>
+            <strong id="pf-reference"></strong>
+            <small>Saved to the local portfolio server.</small>
+        </div>
+    </form>
+</section>

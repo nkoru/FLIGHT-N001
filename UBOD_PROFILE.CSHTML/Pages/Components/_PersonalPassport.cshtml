@@ -1,0 +1,134 @@
+@model FlightN001.Models.PersonalPassport
+
+<section id="immigration" class="immigration-section">
+    <div class="immigration-heading">
+        <div class="immigration-sign">
+            <span class="immigration-icon" aria-hidden="true">↗</span>
+            <div><small>CHECKPOINT 02 / FLIGHT N°001</small><strong>IMMIGRATION</strong></div>
+        </div>
+        <span class="immigration-gate">GATE 02</span>
+    </div>
+    <div class="immigration-content">
+        <div class="immigration-intro">
+            <span class="immigration-eyebrow">02 / IDENTITY VERIFICATION</span>
+            <h2>Every journey<br />begins with<br /><span>an identity.</span></h2>
+            <p>Before we continue our flight, let me introduce the person behind this journey.</p>
+            <p>Open my personal passport, turn its pages, and discover who I am and what drives me.</p>
+            <div class="immigration-instruction"><span>01</span> INSPECT PERSONAL PASSPORT</div>
+            <div class="immigration-instruction"><span>02</span> EXPLORE TRAVELER INFORMATION</div>
+            <div class="immigration-instruction"><span>03</span> RECEIVE IMMIGRATION CLEARANCE</div>
+        </div>
+
+        <div class="pp-counter" id="personal-passport">
+            <div class="pp-counter-label"><span>DOCUMENT INSPECTION COUNTER</span><span>02-A</span></div>
+            <div class="pp-stage">
+                <div class="pp-closed" data-pp-closed>
+                    <button type="button" class="pp-cover" data-pp-open aria-expanded="false" aria-controls="pp-opened">
+                        <span class="pp-cover-brand">FLIGHT N°001</span>
+                        <span class="pp-cover-title">PERSONAL<br />PASSPORT</span>
+                        <svg viewBox="0 0 140 140" aria-hidden="true" class="pp-emblem">
+                            <g fill="none" stroke="currentColor"><circle cx="70" cy="70" r="59" /><circle cx="70" cy="70" r="50" stroke-dasharray="2 4" /><ellipse cx="70" cy="70" rx="25" ry="59" /><path d="M11 70H129 M20 40H120 M20 100H120" /></g>
+                            <path fill="currentColor" transform="translate(70 70) rotate(35)" d="M0-29 L5-7 33 13 33 19 5 11 5 25 13 32 0 29 -13 32 -5 25 -5 11 -33 19 -33 13 -5-7Z" />
+                        </svg>
+                        <span class="pp-cover-name">@Model.FullName</span>
+                        <span class="pp-cover-note">CEB / PHILIPPINES</span>
+                        <span class="pp-cover-note">DOC. @Model.PassportNumber</span>
+                    </button>
+                    <span class="pp-hint">↗ OPEN PERSONAL PASSPORT</span>
+                </div>
+                <div id="pp-opened" class="pp-opened" data-pp-opened hidden>
+                    <div class="pp-book" data-pp-book aria-label="Personal passport, two-page spread">
+                        <div class="pp-page pp-top" data-pp-top></div>
+                        <div class="pp-page pp-bottom" data-pp-bottom></div>
+                        <div class="pp-spine" aria-hidden="true"></div>
+                    </div>
+                    <p class="pp-page-guide">
+                        CLICK THE PAPER TO TURN PAGES
+                    </p>
+                    <div class="pp-controls">
+                        <button type="button" data-pp-prev>↑ PREV</button>
+                        <span data-pp-count aria-live="polite">01 / 03</span>
+                        <button type="button" data-pp-next>NEXT ↑</button>
+                    </div>
+                    <button type="button" class="pp-close" data-pp-close>CLOSE PASSPORT ×</button>
+                </div>
+            </div>
+            <div class="pp-counter-label pp-counter-footer"><span>PERSONAL PROFILE DOCUMENT</span><span>FLIGHT N°001</span></div>
+
+            <!-- Razor renders the content once; JavaScript turns it into physical spreads. -->
+            <template data-pp-spread>
+                <article class="pp-content pp-issuer" data-pp-face="top">
+                    <div class="pp-pagehead"><span>FLIGHT N°001 / PERSONAL EDITION</span><span>01</span></div>
+                    <svg viewBox="0 0 100 100" class="pp-seal" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="37" stroke-dasharray="2 3" /><ellipse cx="50" cy="50" rx="18" ry="43" /><path d="M7 50H93 M15 28H85 M15 72H85" /></g><path fill="currentColor" transform="translate(50 50) rotate(35) scale(.65)" d="M0-29 L5-7 33 13 33 19 5 11 5 25 13 32 0 29 -13 32 -5 25 -5 11 -33 19 -33 13 -5-7Z" /></svg>
+                    <h3>Personal Passport</h3>
+                    <p>Issued for a journey of curiosity and creation.</p>
+                    <div class="pp-pagefoot">DOCUMENT OF PERSONAL EXPLORATION · 2026</div>
+                </article>
+                <article class="pp-content" data-pp-face="bottom">
+                    <div class="pp-pagehead"><span>TRAVELER IDENTITY / CEB</span><span>02</span></div>
+                    <h3 class="pp-identity-title">@Model.FullName</h3>
+                    <div class="pp-identity">
+                        <div class="pp-portrait">
+
+                            <span>NU</span>
+
+                            @if (!string.IsNullOrWhiteSpace(Model.PhotoPath))
+                            {
+                                <img src="@Url.Content(Model.PhotoPath)"
+                                     alt="Portrait of @Model.FullName"
+                                     onload="this.hidden = false"
+                                     onerror="this.hidden = true" />
+                            }
+
+                        </div>
+                        <dl class="pp-fields">
+                            <div><dt>PLACE OF ORIGIN</dt><dd>@Model.Origin</dd></div>
+                            <div><dt>OCCUPATION</dt><dd>@Model.Occupation</dd></div>
+                            <div><dt>EDUCATION</dt><dd>@Model.School</dd></div>
+                            <div class="pp-field-pair"><div><dt>DOCUMENT NO.</dt><dd>@Model.PassportNumber</dd></div><div><dt>STATUS</dt><dd>@Model.Status</dd></div></div>
+                        </dl>
+                    </div>
+                    <div class="pp-pagefoot pp-code">NKL / PERSONAL PROFILE / N001</div>
+                </article>
+            </template>
+            <template data-pp-spread>
+                <article class="pp-content" data-pp-face="top">
+                    <div class="pp-pagehead"><span>THE PERSON BEHIND THE FLIGHT</span><span>03</span></div>
+                    <h3>My story.</h3>
+                    <p class="pp-bio">@Model.Biography</p>
+                    <div class="pp-pagefoot">STILL LEARNING · STILL CREATING · STILL BECOMING</div>
+                </article>
+                <article class="pp-content" data-pp-face="bottom">
+                    <div class="pp-pagehead"><span>INTERESTS &amp; CURIOSITIES</span><span>04</span></div>
+                    <h3>What drives me.</h3>
+                    <div class="pp-interests">
+                        @foreach (var interest in Model.Interests)
+                        {
+                            <span><b>✦</b> @interest</span>
+                        }
+                    </div>
+                    <div class="pp-pagefoot">CURIOSITY HAS NO BORDERS</div>
+                </article>
+            </template>
+            <template data-pp-spread>
+                <article class="pp-content pp-clearance" data-pp-face="top">
+                    <div class="pp-pagehead"><span>IMMIGRATION CLEARANCE</span><span>05</span></div>
+                    <h3>Entry clearance</h3>
+                    <div class="pp-stamp-slot">
+                        <span data-pp-awaiting>AWAITING CLEARANCE</span>
+                        <div class="pp-stamp" data-pp-stamp hidden><small>FLIGHT N°001</small><strong>CLEARED</strong><small>FOR EXPLORATION</small><small>CEB / NKL</small></div>
+                    </div>
+                    <button type="button" class="pp-stamp-btn" data-pp-approve>REQUEST CLEARANCE ↗</button>
+                    <div class="pp-pagefoot" data-pp-message>PERSONAL EXPLORATION ONLY</div>
+                </article>
+                <article class="pp-content pp-issuer" data-pp-face="bottom">
+                    <div class="pp-pagehead"><span>ONWARD JOURNEY</span><span>06</span></div>
+                    <div class="pp-onward" aria-hidden="true">✈</div>
+                    <h3>The journey continues.</h3>
+                    <p>Next stop: Flight History — the milestones that brought me here.</p>
+                    <div class="pp-pagefoot">FLIGHT N°001 · IN TRANSIT</div>
+                </article>
+            </template>
+        </div>
+    </div>
+</section>

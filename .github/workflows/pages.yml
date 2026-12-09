@@ -1,0 +1,53 @@
+name: Publish static FLIGHT N001 to Pages
+on:
+  workflow_dispatch:
+    inputs:
+      feedback_form_url:
+        description: 'Optional public Google Forms responder URL (no secrets)'
+        required: false
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/configure-pages@v5
+      - name: Compile Razor and export public HTML
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          FEEDBACK_FORM_URL: ${{ inputs.feedback_form_url || vars.FEEDBACK_FORM_URL }}
+        run: |
+          set -euo pipefail
+          dotnet build UBOD_PROFILE.CSHTML/UBOD_PROFILE.CSHTML.csproj -c Release
+          dotnet run --project UBOD_PROFILE.CSHTML/UBOD_PROFILE.CSHTML.csproj -c Release --no-build --no-launch-profile --urls http://127.0.0.1:5080 > /tmp/flight.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:5080/ -o /dev/null; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then cat /tmp/flight.log; exit 1; fi
+            sleep 2
+          done
+          python3 tools/export_pages.py --output pages-output || { cat /tmp/flight.log; exit 1; }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-output
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

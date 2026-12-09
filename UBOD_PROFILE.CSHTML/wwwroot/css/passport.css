@@ -1,0 +1,701 @@
+﻿/* FLIGHT N°001 — vertical inspection passport. Independent of the old passport CSS. */
+#personal-passport {
+    --pp-green: #284637;
+    --pp-paper: #f5f0df;
+    --pp-ink: #274237;
+    --pp-gold: #d0b782;
+    --pp-line: #b8bbaa;
+    --pp-width: 355px;
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(12px,2.4vw,30px);
+    background-color: #d7d8ce;
+    border: 1px solid #b8bcb0;
+    background-image: linear-gradient(#2846370a 1px,transparent 1px),linear-gradient(90deg,#2846370a 1px,transparent 1px);
+    background-size: 24px 24px;
+}
+
+    #personal-passport [hidden] {
+        display: none !important;
+    }
+
+.pp-counter-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #aeb4a6;
+    font: 10px/1.4 var(--font-mono,monospace);
+    color: #596656;
+    letter-spacing: .7px;
+}
+
+.pp-counter-footer {
+    padding: 14px 0 0;
+    border-bottom: 0;
+    border-top: 1px solid #aeb4a6;
+}
+
+.pp-stage {
+    display: grid;
+    place-items: center;
+    min-height: 625px;
+    padding: 24px 0;
+}
+
+.pp-closed {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    gap: 27px;
+}
+
+.pp-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: min(250px,85%);
+    aspect-ratio: 88/125;
+    padding: 8% 6%;
+    padding: clamp(14px,2.3vw,25px);
+    border: 1px solid #142c20;
+    border-radius: 3px 9px 9px 3px;
+    color: var(--pp-gold);
+    background: repeating-linear-gradient(120deg,#ffffff05 0 1px,transparent 1px 3px),linear-gradient(100deg,#193126,#284637 20%,#20392d);
+    position: relative;
+    box-shadow: inset 5px 0 8px #0004,3px 4px 0 #c6c0a8,5px 6px 0 #284637,12px 19px 27px #0003;
+    transform: rotate(-3deg);
+    transition: transform .25s,box-shadow .25s;
+}
+
+    .pp-cover:before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid #d0b78242;
+        border-radius: 2px 6px 6px 2px;
+        pointer-events: none;
+    }
+
+    .pp-cover:hover, .pp-cover:focus-visible {
+        transform: rotate(0) translateY(-5px);
+        box-shadow: inset 5px 0 8px #0004,3px 4px 0 #c6c0a8,5px 6px 0 #284637,14px 25px 30px #0004;
+    }
+
+.pp-cover-brand, .pp-cover-note, .pp-hint {
+    font: 9px/1.4 var(--font-mono,monospace);
+    letter-spacing: 1.3px;
+}
+
+.pp-cover-title {
+    font: 23px/1.2 Georgia,serif;
+    letter-spacing: 2px;
+}
+
+.pp-emblem {
+    width: 43%;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.pp-cover-name {
+    font: 18px/1.2 Georgia,serif;
+}
+
+.pp-hint {
+    color: #596656;
+    text-align: center;
+}
+
+.pp-opened {
+    width: min(100%,var(--pp-width));
+}
+
+.pp-book {
+    width: 100%;
+    aspect-ratio: 125/176;
+    position: relative;
+    container-type: inline-size;
+    perspective: 1300px;
+    isolation: isolate;
+    border: 3px solid var(--pp-green);
+    border-radius: 5px;
+    background: var(--pp-green);
+    box-shadow: 0 4px 0 #b3b4a3,0 15px 25px #0003;
+}
+
+.pp-page, .pp-turn-face {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background-color: var(--pp-paper);
+    overflow: hidden;
+    color: var(--pp-ink);
+    background-image: repeating-radial-gradient(ellipse at 70% 50%,transparent 0 12px,#28463709 13px,transparent 14px);
+}
+
+.pp-top {
+    top: 0;
+    border-radius: 2px 2px 0 0;
+    box-shadow: inset 0 -8px 12px -9px #0007;
+}
+
+.pp-bottom {
+    bottom: 0;
+    border-radius: 0 0 2px 2px;
+    box-shadow: inset 0 8px 12px -9px #0007;
+}
+
+.pp-spine {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #999b86;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.pp-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 4cqw 5cqw 3.5cqw;
+    color: var(--pp-ink);
+    font: 3.2cqw/1.45 var(--font-body,Arial,sans-serif);
+    overflow: hidden;
+}
+
+    .pp-content h3 {
+        color: var(--pp-ink);
+        font: normal 6.1cqw/1.12 Georgia,serif;
+        letter-spacing: -.025em;
+        margin: 3cqw 0 2cqw;
+    }
+
+    .pp-content p {
+        margin: 0;
+    }
+
+.pp-pagehead, .pp-pagefoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1cqw;
+    font: 2.25cqw/1.3 var(--font-mono,monospace);
+    letter-spacing: .06em;
+    color: #586957;
+}
+
+.pp-pagehead {
+    border-bottom: 1px solid var(--pp-line);
+    padding-bottom: 1.8cqw;
+    flex: none;
+}
+
+.pp-pagefoot {
+    margin-top: auto;
+    padding-top: 1.7cqw;
+    border-top: 1px solid var(--pp-line);
+    flex: none;
+}
+
+.pp-issuer {
+    text-align: center;
+    align-items: center;
+}
+
+    .pp-issuer .pp-pagehead, .pp-issuer .pp-pagefoot {
+        width: 100%;
+    }
+
+    .pp-issuer .pp-pagefoot {
+        justify-content: center;
+    }
+
+    .pp-issuer p {
+        max-width: 88%;
+    }
+
+.pp-seal {
+    width: 21cqw;
+    height: 21cqw;
+    flex: none;
+    margin-top: 2.5cqw;
+    color: #657b63;
+}
+
+.pp-issuer h3 {
+    margin: 1cqw 0 1.5cqw;
+}
+
+.pp-content .pp-identity-title {
+    font-family: var(--font-heading,Arial,sans-serif);
+    font-weight: 700;
+    font-size: 5.5cqw;
+    margin: 2.3cqw 0 2cqw;
+}
+
+.pp-identity {
+    display: grid;
+    grid-template-columns: 26% minmax(0,1fr);
+    gap: 3.7cqw;
+    align-items: start;
+}
+
+.pp-portrait {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a5ad99;
+    background: #d8ddcd;
+    overflow: hidden;
+    font: 8cqw Georgia,serif;
+    color: #657b63;
+}
+
+    .pp-portrait img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.pp-fields {
+    display: grid;
+    gap: 1.4cqw;
+    margin: 0;
+}
+
+    .pp-fields dt {
+        font: 2.1cqw/1.2 var(--font-mono,monospace);
+        letter-spacing: .04em;
+        color: #60715e;
+    }
+
+    .pp-fields dd {
+        font: 600 3.05cqw/1.23 var(--font-body,Arial,sans-serif);
+        margin: .4cqw 0 0;
+        overflow-wrap: anywhere;
+    }
+
+.pp-field-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2cqw;
+}
+
+.pp-code {
+    font-family: var(--font-mono,monospace);
+    letter-spacing: .1em;
+}
+
+.pp-bio {
+    line-height: 1.6;
+}
+
+.pp-interests {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3cqw;
+    margin-top: 1cqw;
+}
+
+    .pp-interests span {
+        display: flex;
+        gap: 1.5cqw;
+        align-items: center;
+        min-height: 10cqw;
+        border-bottom: 1px solid #c7cabb;
+        font-size: 3.1cqw;
+        line-height: 1.3;
+    }
+
+    .pp-interests b {
+        color: #688062;
+    }
+
+.pp-stamp-slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1;
+    min-height: 0;
+    border: 1px dashed #bfc7b2;
+    color: #697964;
+    font: 2.4cqw var(--font-mono,monospace);
+    margin-bottom: 1.8cqw;
+}
+
+.pp-stamp {
+    position: absolute;
+    width: 25cqw;
+    aspect-ratio: 1;
+    border: 3px double #397249;
+    border-radius: 50%;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    color: #397249;
+    transform: rotate(-13deg);
+    font: 2cqw/1.4 var(--font-mono,monospace);
+}
+
+    .pp-stamp strong {
+        font-size: 4.3cqw;
+    }
+
+    .pp-stamp small {
+        font-size: 1.9cqw;
+    }
+
+    .pp-stamp.impact {
+        animation: pp-impact .35s ease-out;
+    }
+
+@keyframes pp-impact {
+    from {
+        opacity: 0;
+        transform: rotate(-13deg) scale(1.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(-13deg) scale(1);
+    }
+}
+
+.pp-stamp-btn {
+    background: var(--pp-green);
+    color: var(--pp-paper);
+    border: 0;
+    padding: 1.6cqw;
+    margin-bottom: 1.6cqw;
+    font: 2.6cqw/1.3 var(--font-mono,monospace);
+}
+
+    .pp-stamp-btn:disabled {
+        opacity: .65;
+        cursor: default;
+    }
+
+.pp-onward {
+    font-size: 17cqw;
+    line-height: 1;
+    margin: 5cqw 0 1cqw;
+    color: #688062;
+}
+/* The moving leaf has two independent sides. A full 180-degree turn crosses the spine. */
+.pp-turn {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    z-index: 3;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+    .pp-turn.forward {
+        top: 50%;
+        transform-origin: top center;
+    }
+
+    .pp-turn.backward {
+        top: 0;
+        transform-origin: bottom center;
+    }
+
+.pp-turn-face {
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 4px 10px #0002;
+}
+
+.pp-turn-back {
+    transform: rotateX(180deg);
+}
+
+.pp-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 20px;
+    color: var(--pp-green);
+    font: 11px var(--font-mono,monospace);
+}
+
+    .pp-controls button {
+        border: 1px solid #899383;
+        color: var(--pp-green);
+        background: transparent;
+        padding: 9px 12px;
+        font: inherit;
+    }
+
+        .pp-controls button:hover:not(:disabled) {
+            background: var(--pp-green);
+            color: var(--pp-paper);
+        }
+
+        .pp-controls button:disabled {
+            opacity: .35;
+            cursor: default;
+        }
+
+.pp-close {
+    display: block;
+    margin: 17px auto 0;
+    border: 0;
+    background: transparent;
+    color: #53644f;
+    font: 10px var(--font-mono,monospace);
+}
+
+@media (max-width:600px) {
+    .pp-stage {
+        min-height: 0;
+        padding: 24px 0;
+    }
+
+    .pp-counter-label {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .pp-controls button {
+        padding: 9px;
+    }
+
+    .pp-cover-title {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .pp-cover {
+        transition: none;
+    }
+
+    .pp-stamp.impact {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   PASSPORT — PHYSICAL INTERACTIONS
+   ========================================= */
+
+/* Prevent the counter from jumping */
+
+#personal-passport .pp-stage > * {
+    grid-area: 1 / 1;
+}
+
+#personal-passport .pp-stage > .pp-closed[hidden] {
+    display: grid !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#personal-passport .pp-stage > .pp-opened[hidden] {
+    display: block !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#personal-passport .pp-stage {
+    position: relative;
+}
+
+
+/* Hide controls while opening or closing */
+
+.pp-opened.pp-transitioning .pp-controls,
+.pp-opened.pp-transitioning .pp-close {
+    visibility: hidden;
+}
+
+
+/* Physical cover opening */
+
+.pp-book.pp-covering {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+    .pp-book.pp-covering .pp-top,
+    .pp-book.pp-covering .pp-spine {
+        visibility: hidden;
+    }
+
+    .pp-book.pp-covering .pp-bottom {
+        outline: 3px solid var(--pp-green);
+        border-radius: 4px;
+    }
+
+
+/* Animated cover */
+
+.pp-cover-face {
+    background: var(--pp-green);
+    overflow: hidden;
+}
+
+#personal-passport .pp-cover-copy {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    margin: 0;
+    transform: none;
+    transition: none;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+#personal-passport .pp-cover-face .pp-cover-copy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 70.4cqw;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    padding: 5cqw;
+    border-radius: 3px 7px 7px 3px;
+}
+
+.pp-cover-face .pp-cover-brand,
+.pp-cover-face .pp-cover-note {
+    font-size: 2.3cqw;
+}
+
+.pp-cover-face .pp-cover-title {
+    font-size: 6cqw;
+}
+
+.pp-cover-face .pp-cover-name {
+    font-size: 4.7cqw;
+}
+
+.pp-motion-cover {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    transform-origin: center;
+}
+
+
+/* Clickable paper */
+
+.pp-page.pp-clickable {
+    cursor: pointer;
+}
+
+    .pp-page.pp-clickable:hover {
+        box-shadow: inset 0 0 0 1px #657b6370;
+    }
+
+
+    /* Subtle folded page corners */
+
+    .pp-page.pp-clickable::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        width: 18px;
+        height: 18px;
+        background: linear-gradient( 135deg, #e8e1cc 50%, #a3aa95 51%, #d4d4c4 100% );
+        pointer-events: none;
+    }
+
+.pp-bottom.pp-clickable::after {
+    bottom: 0;
+    clip-path: polygon( 100% 0, 100% 100%, 0 100% );
+}
+
+.pp-top.pp-clickable::after {
+    top: 0;
+    transform: scaleY(-1);
+    clip-path: polygon( 100% 0, 100% 100%, 0 100% );
+}
+
+
+/* Preserve button interaction */
+
+.pp-page button {
+    cursor: pointer;
+}
+
+    .pp-page button:disabled {
+        cursor: default;
+    }
+
+.pp-page-guide {
+    margin-top: 16px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #596656;
+}
+
+
+/* =========================================
+   PASSPORT — PERSISTENT HARDCOVER
+   ========================================= */
+
+/* Keep the hardcover attached to the
+   moving sheet during opening and closing */
+
+.pp-book.pp-covering .pp-turn-face {
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px var(--pp-green), 0 3px 0 3px #1b3025, 0 8px 16px rgba(0, 0, 0, .18);
+}
+
+/* Preserve the lower hardcover */
+
+.pp-book.pp-covering .pp-bottom {
+    outline: 3px solid var(--pp-green);
+    border-radius: 0 0 3px 3px;
+    box-shadow: 0 4px 0 3px #b3b4a3, 0 12px 20px rgba(0, 0, 0, .18);
+}
+
+/* Preserve the cover during 90-degree rotation */
+
+.pp-motion-cover {
+    background: var(--pp-green);
+    border-radius: 3px 8px 8px 3px;
+    box-shadow: 0 0 0 1px #192f23, 3px 4px 0 #c4c0a9, 5px 6px 0 #284637, 10px 16px 25px rgba(0, 0, 0, .22);
+}
+
+/* Retain the thickness of the moving cover */
+
+.pp-cover-face {
+    background-color: var(--pp-green);
+    border-radius: 3px;
+}
+
+/* Ordinary paper turns should not
+   carry the hardcover with them */
+
+.pp-book:not(.pp-covering) .pp-turn-face {
+    border-radius: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+}

@@ -1,0 +1,280 @@
+﻿/* FLIGHT N°001 / Explorer flight log — scoped styles */
+.ff-launch {
+    background: #242b25;
+    color: #f5c542;
+    border: 1px solid #647364;
+    padding: 10px 12px;
+    font: 600 11px var(--font-mono,monospace);
+    cursor: pointer;
+    margin: 6px 0;
+}
+
+    .ff-launch:hover, .ff-launch:focus-visible {
+        background: #f5c542;
+        color: #171717;
+    }
+
+.ff-launch-arrival {
+    display: block;
+    margin-top: 14px;
+}
+
+.ff-dialog {
+    width: min(790px,calc(100% - 24px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: clamp(16px,3vw,30px);
+    background: #1b211d;
+    color: #f1eddf;
+    border: 1px solid #829081;
+    border-top: 4px solid #f5c542;
+    box-shadow: 0 18px 90px #0009;
+    overflow: auto;
+    font-family: var(--font-body,Arial,sans-serif);
+}
+
+    .ff-dialog::backdrop {
+        background: rgba(10,14,11,.78);
+    }
+
+    .ff-dialog [hidden], .ff-toast[hidden] {
+        display: none !important;
+    }
+
+.ff-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+    .ff-head small, .ff-number, .ff-progress, .ff-footer, .ff-award small {
+        font: 600 10px var(--font-mono,monospace);
+        letter-spacing: 1px;
+        color: #f5c542;
+    }
+
+    .ff-head h2 {
+        font-size: clamp(25px,4vw,42px);
+        margin: 7px 0 0;
+        line-height: 1.1;
+        letter-spacing: -.04em;
+    }
+
+    .ff-head button, .ff-footer button {
+        background: transparent;
+        color: #f1eddf;
+        border: 1px solid #687669;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    .ff-head button {
+        font-size: 22px;
+        line-height: 1;
+    }
+
+.ff-intro {
+    color: #bcc6bc;
+    margin: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ff-progress {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 18px;
+}
+
+    .ff-progress progress {
+        width: 100%;
+        height: 7px;
+        accent-color: #f5c542;
+        border: 0;
+    }
+
+.ff-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 9px;
+}
+
+.ff-mission {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    padding: 13px;
+    text-align: left;
+    background: #252d26;
+    color: #f1eddf;
+    border: 1px solid #475449;
+    cursor: pointer;
+}
+
+    .ff-mission:hover, .ff-mission:focus-visible {
+        border-color: #f5c542;
+    }
+
+    .ff-mission strong {
+        font-size: 15px;
+    }
+
+    .ff-mission > span:not(.ff-seal):not(.ff-number) {
+        font-size: 12px;
+        line-height: 1.45;
+        color: #c4cdc1;
+    }
+
+    .ff-mission small {
+        font: 600 10px var(--font-mono,monospace);
+        color: #b9c4b9;
+        margin-top: auto;
+    }
+
+.ff-seal {
+    align-self: center;
+    border: 2px double #718071;
+    padding: 8px 12px;
+    transform: rotate(-6deg);
+    color: #89968a;
+    font: 700 12px var(--font-mono,monospace);
+    letter-spacing: 1px;
+}
+
+.ff-complete {
+    background: #2b4333;
+    border-color: #7da788;
+}
+
+    .ff-complete .ff-seal {
+        color: #f5c542;
+        border-color: #f5c542;
+    }
+
+.ff-quiz, .ff-award {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #6c7d6b;
+    background: #222a23;
+}
+
+    .ff-quiz h3, .ff-award h3 {
+        margin: 0 0 8px;
+        font-size: 22px;
+    }
+
+    .ff-quiz p, .ff-award p {
+        margin: 8px 0 14px;
+        color: #d4d9cf;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .ff-quiz fieldset {
+        border: 1px solid #526153;
+        padding: 10px 12px;
+        margin: 0 0 12px;
+    }
+
+    .ff-quiz legend {
+        font-weight: 600;
+        font-size: 14px;
+        padding: 0 5px;
+    }
+
+    .ff-quiz label {
+        display: block;
+        margin: 7px 0;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .ff-quiz input {
+        accent-color: #f5c542;
+    }
+
+    .ff-award label {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .ff-award input {
+        display: block;
+        width: 100%;
+        max-width: 380px;
+        padding: 10px;
+        background: #171d19;
+        border: 1px solid #748373;
+        color: #f1eddf;
+        margin-bottom: 10px;
+    }
+
+.ff-primary {
+    background: #f5c542;
+    color: #171717;
+    border: none;
+    padding: 12px 15px;
+    font: 700 12px var(--font-mono,monospace);
+    cursor: pointer;
+}
+
+.ff-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #b5c0b4;
+}
+
+    .ff-footer button {
+        font: inherit;
+        white-space: normal;
+    }
+
+.ff-toast {
+    position: fixed;
+    right: 16px;
+    top: 16px;
+    max-width: calc(100vw - 32px);
+    z-index: 10000;
+    border: 1px solid #8aa891;
+    border-left: 4px solid #f5c542;
+    background: #25382b;
+    color: #f1eddf;
+    font: 600 12px var(--font-mono,monospace);
+    padding: 13px 18px;
+    box-shadow: 0 8px 25px #0006;
+    pointer-events: none;
+}
+
+@media(max-width:600px) {
+    .ff-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ff-mission {
+        padding: 10px;
+    }
+
+    .ff-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ff-seal {
+        font-size: 10px;
+        padding: 6px 9px;
+    }
+}
+
+@media(max-width:340px) {
+    .ff-grid {
+        grid-template-columns: 1fr;
+    }
+}

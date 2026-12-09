@@ -1,0 +1,443 @@
+﻿/* N001 / passenger services — additive, scoped styles */
+.fx-root {
+    --fx-yellow: #f5c542;
+    --fx-paper: #f5f2e9;
+    --fx-dark: #202720;
+    --fx-line: #526051;
+    font-family: var(--font-body,Arial,sans-serif);
+    color: var(--fx-paper)
+}
+
+    .fx-root [hidden] {
+        display: none !important
+    }
+
+    .fx-root button, .fx-launch, .fx-souvenir-link {
+        font: 600 11px var(--font-mono,monospace);
+        letter-spacing: .03em;
+        cursor: pointer;
+        color: inherit;
+        border: 1px solid #778474;
+        background: transparent;
+        padding: 9px 12px;
+        line-height: 1.4
+    }
+
+        .fx-root button:hover, .fx-launch:hover, .fx-souvenir-link:hover {
+            border-color: #f5c542;
+            color: #f5c542
+        }
+
+        .fx-root button:focus-visible, .fx-launch:focus-visible, .fx-souvenir-link:focus-visible, .fx-trigger:focus-visible {
+            outline: 2px solid #f5c542;
+            outline-offset: 3px
+        }
+
+        .fx-root button[aria-pressed=true] {
+            background: #f5c542;
+            color: #171717;
+            border-color: #f5c542
+        }
+
+        .fx-root button:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+.fx-launch {
+    color: #f5c542 !important;
+    white-space: nowrap;
+    border: 1px solid #697360;
+    background: #202720 !important;
+    font-size: 10px;
+    padding: 5px 8px
+}
+
+.aw-actions .fx-launch {
+    grid-column: auto
+}
+
+.fx-launch-fallback {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 81
+}
+
+.fx-root dialog {
+    position: fixed;
+    inset: auto 16px 16px auto;
+    margin: 0;
+    width: min(420px,calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    border: 1px solid var(--fx-line);
+    border-top: 3px solid var(--fx-yellow);
+    background: var(--fx-dark);
+    color: var(--fx-paper);
+    padding: 22px;
+    box-shadow: 0 18px 60px #0007;
+    overscroll-behavior: contain;
+    z-index: 99
+}
+
+    .fx-root dialog::backdrop {
+        background: #10151085;
+        backdrop-filter: blur(3px)
+    }
+
+    .fx-root dialog[open] {
+        animation: fx-dialog-in .28s ease both
+    }
+
+.fx-root header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px
+}
+
+    .fx-root header small, .fx-root .fx-label {
+        display: block;
+        color: var(--fx-yellow);
+        font: 10px var(--font-mono,monospace);
+        letter-spacing: .12em
+    }
+
+.fx-root h2 {
+    font: 700 25px/1.15 var(--font-heading,Arial,sans-serif);
+    margin: 8px 0
+}
+
+.fx-root h3 {
+    font: 700 17px/1.3 var(--font-heading,Arial,sans-serif);
+    margin: 0 0 8px
+}
+
+.fx-root p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #d0d6ca;
+    margin: 8px 0
+}
+
+.fx-root .fx-block {
+    border-top: 1px solid var(--fx-line);
+    padding: 15px 0
+}
+
+.fx-root .fx-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0
+}
+
+.fx-root .fx-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px
+}
+
+    .fx-root .fx-links button {
+        text-align: left
+    }
+
+.fx-root .fx-status {
+    font: 10px/1.5 var(--font-mono,monospace);
+    color: #b8c6ad;
+    min-height: 15px
+}
+
+.fx-root .fx-pa {
+    background: #141b16;
+    padding: 12px;
+    margin: 10px 0
+}
+
+.fx-root .fx-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 28px
+}
+
+.fx-wave i {
+    height: var(--h);
+    width: 3px;
+    background: var(--fx-yellow);
+    opacity: .45;
+    transform-origin: center
+}
+
+.fx-speaking .fx-wave i {
+    animation: fx-wave .55s ease-in-out infinite alternate;
+    animation-delay: var(--delay)
+}
+
+.fx-root label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px
+}
+
+.fx-root input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #778474;
+    background: #161d18;
+    color: #f5f2e9;
+    font: 14px var(--font-body,Arial,sans-serif);
+    margin-bottom: 10px
+}
+
+.fx-root .fx-primary, .fx-souvenir-link {
+    background: #f5c542;
+    color: #171717;
+    border-color: #f5c542
+}
+
+    .fx-root .fx-primary:hover, .fx-souvenir-link:hover {
+        background: #ffda75;
+        color: #171717
+    }
+
+.fx-souvenir-link {
+    margin: 12px 0;
+    display: inline-block
+}
+
+.fx-root .fx-ticket {
+    background: #f1eddf;
+    color: #284637;
+    padding: 16px;
+    border-top: 7px solid #284637;
+    margin: 12px 0
+}
+
+.fx-ticket strong {
+    font: 700 22px var(--font-heading,Arial,sans-serif);
+    display: block;
+    overflow-wrap: anywhere
+}
+
+.fx-ticket .fx-ticket-route {
+    font: 700 30px var(--font-heading,Arial,sans-serif);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0
+}
+
+.fx-ticket small {
+    font: 10px var(--font-mono,monospace)
+}
+
+.fx-root .fx-ticket p {
+    color: #284637
+}
+
+.fx-ticket .fx-bars {
+    height: 23px;
+    background: repeating-linear-gradient(90deg,#284637 0 2px,transparent 2px 5px,#284637 5px 6px,transparent 6px 9px);
+    margin: 10px 0
+}
+
+.fx-root .fx-achieved {
+    color: #f5c542;
+    font: 700 12px var(--font-mono,monospace);
+    border: 1px dashed #bca252;
+    padding: 8px;
+    display: inline-block;
+    transform: rotate(-2deg)
+}
+
+.fx-greeting {
+    color: #f5c542 !important;
+    font: 10px var(--font-mono,monospace);
+    letter-spacing: .08em;
+    margin: 5px 0
+}
+
+.fx-clock-button {
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px
+}
+
+.fx-night .flight-visual {
+    background-color: #161f1c
+}
+
+.fx-night .radar-v2-sweep {
+    filter: brightness(1.35)
+}
+
+.fx-night .ll-scene {
+    box-shadow: inset 0 0 60px #11251e80
+}
+
+.fx-night .ah-scene {
+    box-shadow: inset 0 0 55px #071b2c66
+}
+
+.fx-day .flight-visual {
+    background-color: #202720
+}
+
+.fx-sign-ready {
+    animation: fx-sign-in .7s cubic-bezier(.22,.61,.36,1) both
+}
+
+.fx-flyby {
+    position: absolute;
+    top: 32%;
+    left: -12%;
+    z-index: 5;
+    pointer-events: none;
+    color: #f5c542;
+    font-size: 28px;
+    filter: drop-shadow(0 0 5px #f5c54288);
+    animation: fx-flyby 1.3s ease-in-out both
+}
+
+.flight-visual {
+    position: relative;
+    overflow: hidden
+}
+
+.fx-trigger {
+    cursor: pointer
+}
+
+.fx-safety {
+    border: 1px dashed #b1bcaa;
+    padding: 12px;
+    margin: 12px 0
+}
+
+    .fx-safety ol {
+        padding-left: 20px;
+        font-size: 13px;
+        line-height: 1.8
+    }
+
+.fx-root .fx-note {
+    font-size: 11px;
+    color: #a9b4a1
+}
+
+.fx-root .fx-close {
+    font-size: 18px;
+    padding: 4px 9px
+}
+
+@media(pointer:fine) {
+    .fx-cursor :is([data-pp-open],[data-pp-next],[data-pp-prev],[data-bc-bag],[data-bc-item],[data-ts-stamp],[data-ll-object],[data-bg-scan],[data-fd-select]) {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23171717' stroke-width='3'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23f5c542' stroke-width='1.5'/%3E%3Cpath d='M12 1v5m0 12v5M1 12h5m12 0h5' stroke='%23f5c542' stroke-width='2'/%3E%3C/svg%3E") 12 12,pointer
+    }
+}
+
+@keyframes fx-sign-in {
+    from {
+        opacity: .65;
+        filter: brightness(.75);
+        transform: translateY(6px)
+    }
+
+    to {
+        opacity: 1;
+        filter: none;
+        transform: none
+    }
+}
+
+@keyframes fx-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes fx-wave {
+    to {
+        transform: scaleY(.25);
+        opacity: 1
+    }
+}
+
+@keyframes fx-flyby {
+    to {
+        left: 112%;
+        top: 12%;
+        opacity: 0
+    }
+}
+
+@media(max-width:550px) {
+    .fx-root dialog {
+        inset: auto 8px 8px 8px;
+        width: auto;
+        max-height: calc(100dvh - 16px);
+        padding: 16px
+    }
+
+    .fx-root .fx-links {
+        grid-template-columns: 1fr
+    }
+
+    .fx-launch {
+        font-size: 9px;
+        padding: 5px
+    }
+
+    .fx-root h2 {
+        font-size: 22px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .fx-root dialog[open], .fx-sign-ready, .fx-speaking .fx-wave i, .fx-flyby {
+        animation: none !important
+    }
+
+    .fx-flyby {
+        display: none
+    }
+}
+/* Preserve Radar V2's gradient while giving night operations a cooler tone. */
+.fx-night .flight-visual.radar-v2 {
+    background: radial-gradient(ellipse at 50% 42%,#23362f 0%,#18251f 55%,#111b19 100%)
+}
+
+.fx-day .flight-visual.radar-v2 {
+    background: radial-gradient(ellipse at 50% 42%,#2e3a2c 0%,#242b22 55%,#1e251e 100%)
+}
+
+@media(max-width:480px) {
+    .aw-current .fx-launch {
+        flex: none;
+        max-width: 75px
+    }
+
+    .aw-current:has(.fx-launch) .aw-plane {
+        width: 17px;
+        height: 17px
+    }
+
+    .aw-current:has(.fx-launch) .aw-location small {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
+    }
+
+    .aw-current:has(.fx-launch) .aw-location strong {
+        font-size: 14px
+    }
+}

@@ -1,0 +1,8 @@
+@page "/operations/login"
+@model UBOD_PROFILE.CSHTML.Pages.Operations.LoginModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Staff clearance | Flight N001</title><link rel="stylesheet" href="~/css/operations.css" asp-append-version="true"/></head>
+<body class="ops-login"><main class="login-shell"><div class="login-art" aria-hidden="true"><div class="radar"><i></i><i></i><i></i><b>✈</b></div><div class="login-art-label">CEB / NKL <span>OPERATIONS CONTROL</span></div></div><section class="login-content"><a class="brand" asp-page="/UBOD_PROFILE">✈ FLIGHT N°001</a><p class="eyebrow">RESTRICTED AREA / STAFF ONLY</p><h1>Staff<br/>clearance.</h1><p class="muted">Enter your operations password to access passenger postcards and journey statistics.</p>
+@if (!Model.Configured) { <p class="notice">Staff access is not configured. Set the Operations password on the server first.</p> }
+<form method="post"><label asp-for="Password">STAFF PASSWORD</label><input asp-for="Password" type="password" autocomplete="current-password" required maxlength="256"/><div asp-validation-summary="All" class="error"></div><button class="primary" type="submit" disabled="@(!Model.Configured)">Authorize access <span>→</span></button></form><a class="back" asp-page="/UBOD_PROFILE">← Return to public terminal</a></section></main></body></html>

@@ -1,0 +1,520 @@
+﻿/* FLIGHT N°001 / ARRIVAL HALL */
+.ah-section {
+    --ah-yellow: var(--signal,#f5c542);
+    --ah-ivory: var(--ivory,#f5f2e9);
+    --ah-mono: var(--font-mono,monospace);
+    background: #171b18;
+    color: var(--ah-ivory);
+    padding: clamp(22px,5vw,80px);
+    box-sizing: border-box;
+    isolation: isolate
+}
+
+    .ah-section *, .ah-section *::before, .ah-section *::after {
+        box-sizing: border-box
+    }
+
+    .ah-section button, .ah-section a {
+        cursor: pointer
+    }
+
+        .ah-section a:focus-visible, .ah-section button:focus-visible {
+            outline: 2px solid var(--ah-yellow);
+            outline-offset: 4px
+        }
+
+    .ah-section button {
+        font: 10px var(--ah-mono);
+        letter-spacing: .5px
+    }
+
+.ah-sign {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--ah-yellow);
+    color: #171717;
+    padding: 20px 28px
+}
+
+.ah-sign-icon {
+    border: 2px solid currentColor;
+    padding: 7px 14px;
+    font-size: 32px;
+    line-height: 1
+}
+
+.ah-sign small, .ah-sign strong {
+    display: block
+}
+
+.ah-sign small, .ah-gate {
+    font: 10px var(--ah-mono);
+    letter-spacing: 1px
+}
+
+.ah-sign strong {
+    font: 700 clamp(21px,3vw,36px) var(--font-heading,Arial,sans-serif)
+}
+
+.ah-gate {
+    margin-left: auto;
+    white-space: nowrap
+}
+
+.ah-intro {
+    display: grid;
+    grid-template-columns: 1.65fr .65fr;
+    gap: 40px;
+    align-items: end;
+    margin: 65px 0 38px
+}
+
+.ah-kicker {
+    font: 10px var(--ah-mono);
+    letter-spacing: 1.7px;
+    color: var(--ah-yellow)
+}
+
+.ah-intro h2 {
+    font-size: clamp(39px,6vw,88px);
+    line-height: .99;
+    letter-spacing: -.065em;
+    margin: 18px 0 0
+}
+
+    .ah-intro h2 em {
+        font-style: normal;
+        color: var(--ah-yellow);
+        font-size: .74em;
+        line-height: 1.1;
+        display: inline-block;
+        margin-top: 10px
+    }
+
+.ah-intro p, .ah-record-intro p, .ah-contact p {
+    color: #b8c1b5;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 460px
+}
+
+.ah-landing {
+    background: #222c26;
+    border: 1px solid #46554a;
+    padding: 14px;
+    box-shadow: 0 14px 35px #0003
+}
+
+.ah-landing-bar, .ah-landing-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font: 10px var(--ah-mono);
+    letter-spacing: 1px;
+    color: #b6c1b2;
+    padding: 3px 3px 13px
+}
+
+    .ah-landing-bar b {
+        color: var(--ah-yellow);
+        margin-inline: 6px
+    }
+
+.ah-arrival-status {
+    color: #e2c268
+}
+
+    .ah-arrival-status.is-arrived {
+        color: #b5d0ad
+    }
+
+.ah-scene {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1000/330;
+    background: #a78c72
+}
+
+    .ah-scene svg {
+        display: block;
+        width: 100%;
+        height: 100%
+    }
+
+.ah-scene-label {
+    position: absolute;
+    left: 22px;
+    top: 20px;
+    text-shadow: 0 2px 9px #17231e66;
+    color: #fff4df
+}
+
+    .ah-scene-label span {
+        display: block;
+        font: 10px var(--ah-mono);
+        letter-spacing: 1.5px
+    }
+
+    .ah-scene-label strong {
+        display: block;
+        font: 400 clamp(24px,4vw,51px)/1.1 Georgia,serif;
+        margin-top: 8px
+    }
+
+.ah-landing-foot {
+    padding: 13px 3px 0
+}
+
+    .ah-landing-foot button, .ah-footer button {
+        background: transparent;
+        border: 1px solid #677669;
+        padding: 9px 12px;
+        color: var(--ah-ivory)
+    }
+
+        .ah-landing-foot button:hover, .ah-footer button:hover {
+            background: var(--ah-yellow);
+            color: #171717;
+            border-color: var(--ah-yellow)
+        }
+
+.ah-record {
+    display: grid;
+    grid-template-columns: minmax(0,.85fr) minmax(0,1.3fr);
+    gap: clamp(24px,5vw,75px);
+    padding: 58px 0;
+    border-bottom: 1px solid #455047
+}
+
+    .ah-record h3, .ah-contact h3 {
+        font-size: clamp(32px,4.2vw,58px);
+        line-height: 1.03;
+        letter-spacing: -.045em;
+        margin: 15px 0 16px
+    }
+
+.ah-progress {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 25px
+}
+
+    .ah-progress > span {
+        font: 700 36px var(--font-heading,Arial,sans-serif);
+        color: var(--ah-yellow)
+    }
+
+    .ah-progress small, .ah-note {
+        font: 10px var(--ah-mono);
+        color: #aab7a6;
+        letter-spacing: .4px
+    }
+
+.ah-meter {
+    height: 4px;
+    background: #414d43;
+    margin: 10px 0;
+    max-width: 340px
+}
+
+    .ah-meter > span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: var(--ah-yellow);
+        transition: width .35s ease
+    }
+
+.ah-record-intro .ah-note {
+    font: 10px/1.6 var(--ah-mono);
+    margin-top: 12px
+}
+
+.ah-log {
+    border-top: 1px solid #455047
+}
+
+    .ah-log a {
+        display: grid;
+        grid-template-columns: 35px minmax(0,1fr) 82px 16px;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 10px;
+        border-bottom: 1px solid #455047;
+        color: var(--ah-ivory);
+        text-decoration: none;
+        transition: background .2s
+    }
+
+        .ah-log a:hover {
+            background: #29392e
+        }
+
+.ah-log-number, .ah-log-status {
+    font: 10px var(--ah-mono);
+    color: #a4b0a0
+}
+
+.ah-log-name {
+    font-size: 14px
+}
+
+.ah-log a > span:last-child {
+    color: var(--ah-yellow);
+    text-align: right
+}
+
+.ah-log a.is-seen .ah-log-status {
+    color: #b7d0ab
+}
+
+.ah-log a.is-seen .ah-log-number {
+    color: var(--ah-yellow)
+}
+
+.ah-log a[aria-disabled=true] {
+    opacity: .5;
+    cursor: default
+}
+
+.ah-farewell {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,.75fr);
+    gap: clamp(25px,5vw,70px);
+    align-items: center;
+    padding: 56px 0
+}
+
+.ah-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px
+}
+
+    .ah-links a {
+        font: 11px var(--ah-mono);
+        color: var(--ah-yellow);
+        border: 1px solid #68766a;
+        text-decoration: none;
+        padding: 12px 15px;
+        overflow-wrap: anywhere
+    }
+
+        .ah-links a:hover {
+            background: var(--ah-yellow);
+            color: #171717
+        }
+
+.ah-ticket {
+    position: relative;
+    background: #eee9d9;
+    color: #284637;
+    padding: 24px 28px;
+    box-shadow: 3px 6px 0 #b8b5a2,0 15px 25px #0003;
+    transform: rotate(-2deg);
+    border-radius: 3px;
+    max-width: 490px;
+    width: 100%;
+    justify-self: center
+}
+
+    .ah-ticket > span {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font: 10px var(--ah-mono);
+        letter-spacing: .6px;
+        border-bottom: 1px solid #b7bca8;
+        padding-bottom: 13px
+    }
+
+.ah-ticket-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px dashed #9da791
+}
+
+    .ah-ticket-route strong {
+        font: 700 clamp(35px,5vw,65px)/1 var(--font-heading,Arial,sans-serif);
+        letter-spacing: -.045em
+    }
+
+    .ah-ticket-route i {
+        font: 30px Arial,sans-serif;
+        color: #947034
+    }
+
+.ah-ticket-name {
+    padding: 16px 0
+}
+
+    .ah-ticket-name small, .ah-ticket-name b {
+        display: block
+    }
+
+    .ah-ticket-name small {
+        font: 9px var(--ah-mono);
+        color: #5f745f
+    }
+
+    .ah-ticket-name b {
+        font-size: 19px;
+        margin-top: 5px
+    }
+
+.ah-barcode {
+    height: 26px;
+    background: repeating-linear-gradient(90deg,#2b4234 0 2px,transparent 2px 4px,#2b4234 4px 5px,transparent 5px 9px,#2b4234 9px 13px,transparent 13px 16px);
+    opacity: .82
+}
+
+.ah-ticket p {
+    font: italic 19px Georgia,serif;
+    margin: 16px 0 0
+}
+
+.ah-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #455047;
+    padding-top: 24px;
+    font: 9px var(--ah-mono);
+    letter-spacing: .7px;
+    color: #aebbad
+}
+
+    .ah-footer span:nth-child(2) {
+        color: var(--ah-yellow)
+    }
+
+@media(max-width:850px) {
+    .ah-intro, .ah-record, .ah-farewell {
+        grid-template-columns: 1fr;
+        gap: 25px
+    }
+
+    .ah-intro {
+        margin: 42px 0 28px
+    }
+
+    .ah-record, .ah-farewell {
+        padding: 38px 0
+    }
+
+    .ah-ticket {
+        justify-self: start;
+        transform: none
+    }
+
+    .ah-scene svg {
+        object-fit: cover
+    }
+
+    .ah-footer {
+        flex-wrap: wrap
+    }
+}
+
+@media(max-width:550px) {
+    .ah-section {
+        padding: 22px 14px
+    }
+
+    .ah-sign {
+        padding: 13px;
+        gap: 10px
+    }
+
+    .ah-sign-icon {
+        font-size: 24px;
+        padding: 5px 8px
+    }
+
+    .ah-sign small, .ah-gate {
+        font-size: 8px;
+        letter-spacing: 0
+    }
+
+    .ah-sign strong {
+        font-size: 20px
+    }
+
+    .ah-intro h2 {
+        font-size: clamp(36px,10vw,50px)
+    }
+
+    .ah-landing {
+        padding: 8px
+    }
+
+    .ah-landing-bar, .ah-landing-foot {
+        font-size: 8px;
+        letter-spacing: 0
+    }
+
+    .ah-scene {
+        height: auto;
+        aspect-ratio: 1000/330
+    }
+
+        .ah-scene svg {
+            width: 100%;
+            height: 100%
+        }
+
+    .ah-scene-label {
+        left: 12px;
+        top: 12px
+    }
+
+        .ah-scene-label span {
+            font-size: 7px
+        }
+
+        .ah-scene-label strong {
+            font-size: 20px
+        }
+
+    .ah-log a {
+        grid-template-columns: 24px minmax(0,1fr) 64px 10px;
+        gap: 7px;
+        padding: 13px 4px
+    }
+
+    .ah-log-name {
+        font-size: 12px
+    }
+
+    .ah-log-status {
+        font-size: 8px
+    }
+
+    .ah-ticket {
+        padding: 20px
+    }
+
+    .ah-footer {
+        font-size: 8px
+    }
+
+    .ah-section button {
+        font-size: 9px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ah-section * {
+        animation: none !important;
+        transition: none !important
+    }
+}

@@ -1,0 +1,173 @@
+﻿@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.BaggageClaim>
+
+<section id="baggage-claim" class="bc-section">
+    <div class="bc-sign">
+        <div class="bc-sign-left">
+            <span class="bc-sign-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="4" y="7" width="16" height="14" rx="2" />
+                    <path d="M9 7V3H15V7 M8 7V21 M16 7V21" />
+                </svg>
+            </span>
+            <div><small>CHECKPOINT 04 / FLIGHT N°001</small><strong>BAGGAGE CLAIM</strong></div>
+        </div>
+        <span class="bc-gate">BELT 04</span>
+    </div>
+    <div class="bc-intro">
+        <div><span class="bc-eyebrow">04 / WHAT I CARRY</span><h2>Never travel<br /><em>empty-handed.</em></h2></div>
+        <p>Everything I've learned travels with me. Collect a suitcase, unpack its contents, and discover the knowledge and tools behind my journey.</p>
+    </div>
+    <div class="bc-terminal" data-bc-carousel>
+        <div class="bc-terminal-head">
+            <div><small>ARRIVALS / BAGGAGE DELIVERY</small><h3>CLAIM BELT 04</h3></div>
+            <div class="bc-belt-status"><i></i><span data-bc-status>CONVEYOR ACTIVE</span></div>
+            <button type="button" class="bc-control" data-bc-toggle aria-pressed="false">Ⅱ PAUSE</button>
+        </div>
+        <div class="bc-factory" data-bc-stage>
+            <div class="bc-wall"><span>← COLLECTION</span><span>FLIGHT N°001 / CEB → NKL</span><span>INCOMING ←</span></div>
+            <div class="bc-belt" aria-hidden="true"><div class="bc-slats"></div></div>
+            <div class="bc-window" data-bc-window>
+                <div class="bc-track" data-bc-track>
+                    <div class="bc-group" data-bc-group>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var bag = Model[i];
+                            <div class="bc-slot">
+                                <button type="button" class="bc-bag bc-tone-@bag.Tone" data-bc-bag="@i" tabindex="-1" aria-label="Collect @bag.Category" aria-pressed="false">
+                                    <span class="bc-bag-object">
+                                        <span class="bc-handle"></span>
+                                        <span class="bc-shell">
+                                            <span class="bc-zip"></span><span class="bc-ribs"></span>
+                                            <span class="bc-sticker">✈</span>
+                                            <span class="bc-sticker-two">NKL</span>
+                                            <span class="bc-tag"><small>CEB / NKL</small><b>@bag.Tag</b><span class="bc-barcode"></span></span>
+                                        </span>
+                                        <span class="bc-wheels"><i></i><i></i></span>
+                                    </span>
+                                    <span class="bc-bag-label">@bag.Category</span>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="bc-tunnel bc-tunnel-left" aria-hidden="true"></div>
+            <div class="bc-tunnel bc-tunnel-right" aria-hidden="true"></div>
+            <div class="bc-rail" aria-hidden="true"></div>
+        </div>
+        <div class="bc-terminal-foot"><span>← CONTINUOUS DELIVERY / SELECT ANY BAG</span><span>@Model.Count LUGGAGE TYPES</span></div>
+    </div>
+
+    <div class="bc-manifest" aria-label="Select luggage">
+        <div class="bc-manifest-caption"><span>CLAIM CHECK</span><small>SELECT BY TAG</small></div>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var bag = Model[i];
+            <button type="button" class="bc-claim bc-tone-@bag.Tone" data-bc-select="@i" aria-controls="bc-detail-@i" aria-pressed="false">
+                <span class="bc-swatch"></span><span><small>@bag.Tag</small><strong>@bag.Category</strong></span><span aria-hidden="true">↗</span>
+            </button>
+        }
+    </div>
+
+    <div class="bc-inspection" data-bc-inspection>
+        <div class="bc-inspection-head"><span>04-A / PERSONAL CONTENTS INSPECTION</span><span data-bc-inspect-status aria-live="polite">AWAITING LUGGAGE</span></div>
+        <div class="bc-empty" data-bc-empty>
+            <div class="bc-empty-mark" aria-hidden="true">＋</div><h3>Place a suitcase here.</h3><p>Choose one from the conveyor or its claim check above.</p>
+        </div>
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var bag = Model[i];
+            <article id="bc-detail-@i" class="bc-detail bc-tone-@bag.Tone" data-bc-detail="@i" hidden>
+                <div class="bc-case-area">
+                    <div class="bc-case-caption"><span>UNPACKING / @bag.Tag</span><span>CLICK AN ITEM TO INSPECT</span></div>
+                    <div class="bc-case">
+                        <div class="bc-lid">
+                            <div class="bc-lid-inside">
+                                <span class="bc-lid-pocket"><small>PERSONAL LUGGAGE / N°001</small><strong>@bag.Category</strong><span>@bag.Description</span></span>
+                            </div>
+                            <div class="bc-lid-outside" aria-hidden="true"><span>✈</span><b>@bag.Tag</b></div>
+                        </div>
+                        <div class="bc-hinge"><i></i><i></i></div>
+                        <div class="bc-base">
+                            <div class="bc-base-label"><span>PACKED CONTENTS</span><span>@bag.Skills.Length ITEMS</span></div>
+                            <div class="bc-packed">
+                                @for (int j = 0; j < bag.Skills.Length; j++)
+                                {
+                                    var skill = bag.Skills[j];
+                                    var kind = skill switch
+                                    {
+                                        "C#" => "book",
+                                        ".NET" => "chip",
+                                        "ASP.NET Core" => "device",
+                                        "Razor Pages" => "file",
+                                        ".NET MAUI" => "phone",
+                                        "HTML & CSS" => "sketch",
+                                        "JavaScript" => "device",
+                                        "SQL" => "book",
+                                        "SQL Server" or "PostgreSQL" or "Relational Databases" => "disk",
+                                        "Database Design" or "Data Modeling" => "file",
+                                        "UI/UX Design" or "Wireframing" => "sketch",
+                                        "Prototyping" => "phone",
+                                        "Visual Design" => "swatches",
+                                        "Responsive Design" => "device",
+                                        "Visual Studio" or "VS Code" => "device",
+                                        "Git" => "tool",
+                                        "GitHub" => "file",
+                                        "Computer Hardware" => "chip",
+                                        "Troubleshooting" => "tool",
+                                        _ => "book"
+                                    };
+                                    var mark = skill switch
+                                    {
+                                        "C#" => "C#",
+                                        ".NET" => ".NET",
+                                        "ASP.NET Core" => "WEB",
+                                        "Razor Pages" => "@",
+                                        ".NET MAUI" => "APP",
+                                        "HTML & CSS" => "< />",
+                                        "JavaScript" => "JS",
+                                        "SQL" => "SQL",
+                                        "SQL Server" => "SQL",
+                                        "PostgreSQL" => "PG",
+                                        "Database Design" => "ERD",
+                                        "Data Modeling" => "ER",
+                                        "Relational Databases" => "DB",
+                                        "UI/UX Design" => "UX",
+                                        "Wireframing" => "▤",
+                                        "Prototyping" => "UI",
+                                        "Visual Design" => "",
+                                        "Responsive Design" => "↔",
+                                        "Visual Studio" => "VS",
+                                        "VS Code" => "CODE",
+                                        "Git" => "GIT",
+                                        "GitHub" => "GH",
+                                        "Computer Hardware" => "CPU",
+                                        "Troubleshooting" => "+",
+                                        _ => "{ }"
+                                    };
+                                    <button type="button" class="bc-item bc-item-@kind" data-bc-item="@skill" data-bc-kind="@kind" data-bc-number="@(j + 1)" aria-pressed="false" aria-label="Inspect @skill">
+                                        <span class="bc-art" aria-hidden="true">
+                                            <span class="bc-art-mark">@mark</span>
+                                            <span class="bc-art-lines"></span>
+                                        </span>
+                                        <span class="bc-item-name">@skill</span>
+                                    </button>
+                                }
+                            </div>
+                            <span class="bc-strap" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                </div>
+                <aside class="bc-dossier" aria-label="Selected item information">
+                    <div class="bc-dossier-top"><span>CONTENTS DECLARATION</span><span>@bag.Tag</span></div>
+                    <div class="bc-dossier-art" data-bc-dossier-art aria-hidden="true">✈</div>
+                    <small class="bc-dossier-index" data-bc-item-index>ITEM / —</small>
+                    <h3 data-bc-item-title>Unpack something.</h3>
+                    <p data-bc-item-desc>Choose an object inside the suitcase to see what it represents in my development journey.</p>
+                    <div class="bc-dossier-bottom"><span>LEARNING INVENTORY</span><span>FLIGHT N°001</span></div>
+                </aside>
+            </article>
+        }
+    </div>
+    <div class="bc-next-checkpoint"><span>UP NEXT / CHECKPOINT 05</span><strong>BOARDING GATES</strong><span>↓</span></div>
+</section>

@@ -1,0 +1,41 @@
+﻿@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.ArrivalCheckpoint>
+
+<div id="airport-wayfinding" class="aw-root" hidden>
+    <nav class="aw-dock" aria-label="Flight checkpoint navigation">
+        <div class="aw-current">
+            <svg class="aw-plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" /></svg>
+            <div class="aw-location"><small>FLIGHT N°001 / CURRENT LOCATION</small><strong data-aw-current>Welcome terminal</strong></div>
+            <span class="aw-number" data-aw-number>01 / @Model.Count.ToString("00")</span>
+        </div>
+        <div class="aw-track" aria-hidden="true">
+            @foreach (var checkpoint in Model)
+            {
+                <span data-aw-segment="@checkpoint.SectionId"></span>
+            }
+        </div>
+        <div class="aw-actions">
+            <a data-aw-prev aria-disabled="true">← PREV</a>
+            <button type="button" data-aw-open aria-haspopup="dialog" aria-controls="aw-directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15" /></svg> DIRECTORY</button>
+            <a data-aw-next aria-disabled="true">NEXT →</a>
+        </div>
+    </nav>
+    <dialog id="aw-directory" class="aw-directory" aria-labelledby="aw-title">
+        <header class="aw-directory-header">
+            <div><small>FLIGHT N°001 / TERMINAL GUIDE</small><h2 id="aw-title">Find your gate.</h2></div>
+            <button type="button" data-aw-close aria-label="Close directory" autofocus>×</button>
+        </header>
+        <p class="aw-intro">Choose any checkpoint. Your journey, your route.</p>
+        <div class="aw-list">
+            @foreach (var checkpoint in Model)
+            {
+                <a class="aw-gate" href="#@checkpoint.SectionId" data-aw-target="@checkpoint.SectionId">
+                    <span class="aw-gate-number">@checkpoint.Number</span>
+                    <span class="aw-gate-name">@checkpoint.Name</span>
+                    <span class="aw-gate-status" data-aw-status></span>
+                    <span class="aw-arrow" aria-hidden="true">↗</span>
+                </a>
+            }
+        </div>
+        <footer class="aw-footer"><span>CEB → NKL</span><span>PERSONAL AIRSPACE / 2026</span></footer>
+    </dialog>
+</div>

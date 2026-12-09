@@ -1,0 +1,87 @@
+@model FlightN001.Models.ArrivalHall
+<section id="arrival-hall" class="ah-section">
+    <header class="ah-sign">
+        <span class="ah-sign-icon" aria-hidden="true">↘</span>
+        <div><small>CHECKPOINT 09 / FLIGHT N°001</small><strong>ARRIVAL HALL</strong></div>
+        <span class="ah-gate">ARRIVALS 09</span>
+    </header>
+    <div class="ah-intro">
+        <div><span class="ah-kicker">09 / END OF THIS FLIGHT</span><h2>You've reached<br />your destination.<br /><em>But my journey continues.</em></h2></div>
+        <p>@Model.Farewell</p>
+    </div>
+    <div class="ah-landing" data-ah-landing>
+        <div class="ah-landing-bar"><span>CEB <b>→</b> NKL / N°001</span><span class="ah-arrival-status" data-ah-status aria-live="polite">● FINAL APPROACH</span></div>
+        <div class="ah-scene">
+            <svg viewBox="0 0 1000 330" role="img" aria-label="Illustrated aircraft arriving on a runway at dusk" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="ah-sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#273c44" /><stop offset=".66" stop-color="#a78c72" /><stop offset="1" stop-color="#edc58e" /></linearGradient>
+                    <linearGradient id="ah-ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#404740" /><stop offset="1" stop-color="#1c2523" /></linearGradient>
+                    <linearGradient id="ah-fuselage" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff4df" /><stop offset=".55" stop-color="#d4d7cc" /><stop offset="1" stop-color="#85928a" /></linearGradient>
+                    <radialGradient id="ah-sun"><stop stop-color="#ffe6aa" /><stop offset="1" stop-color="#e8bd80" /></radialGradient>
+                </defs>
+                <rect width="1000" height="330" fill="url(#ah-sky)" />
+                <circle cx="748" cy="139" r="54" fill="url(#ah-sun)" opacity=".94" />
+                <g fill="#e4c3a0" opacity=".25"><path d="M0 78 Q160 55 310 83 T620 77 T1000 73 V89 Q830 100 650 92 T310 100 T0 95Z" /><path d="M420 117 Q650 99 1000 113 V120 Q650 113 420 126Z" /></g>
+                <path d="M0 205 L100 184 160 193 245 171 328 191 420 178 540 198 650 183 740 204 840 182 1000 201V250H0Z" fill="#626d64" />
+                <g fill="#394b47"><path d="M0 202H218V250H0Z M16 190H190V202H16Z M96 153H108V190H96Z M81 146H123V156H81Z" /><path d="M810 219H1000V251H810Z M880 185H899V219H880Z" /></g>
+                <g fill="#e7c797" opacity=".8">
+                    <path d="M14 213H202V218H14Z M14 227H202V231H14Z M825 229H1000V233H825Z" />
+                </g>
+                <rect y="250" width="1000" height="80" fill="url(#ah-ground)" />
+                <path d="M0 258H1000 M0 296H1000" stroke="#b5b6a3" stroke-width="1.4" opacity=".6" />
+                <path d="M-10 280H1010" stroke="#e5ddc5" stroke-width="3" stroke-dasharray="62 39" opacity=".72" />
+                <path d="M0 313H1000" stroke="#c5a65d" stroke-width="1.5" stroke-dasharray="8 28" />
+                <path data-ah-path d="M-220 30 C-70 56 110 173 300 218 C405 241 526 230 625 230 L760 230" fill="none" stroke="none" />
+                <ellipse data-ah-shadow cx="760" cy="253" rx="93" ry="4" fill="#121a18" opacity=".34" />
+                <g data-ah-plane transform="translate(760 230)">
+                    
+                    <g fill="#354c40" stroke="#263a31" stroke-width=".8"><path d="M-78 -5 L-108 -49 L-90 -48 -48 -4Z" /><path d="M-67 5L-100 14 -85 17 -40 8Z" /></g>
+                    <path d="M-99 0 Q-88 -11 -55 -12 L62 -12 Q80 -12 93 -4 Q106 3 92 9 L-68 9 Q-88 8 -99 0Z" fill="url(#ah-fuselage)" stroke="#6c8175" stroke-width=".7" />
+                    <path d="M-86 4H96" stroke="#365844" stroke-width="2" />
+                    <path d="M7 4L-42 17 -55 17 -26 4Z" fill="#b5bfb5" stroke="#718277" stroke-width=".8" />
+                    <ellipse cx="-17" cy="14" rx="17" ry="6" fill="#a4ada5" stroke="#647469" />
+                    <path d="M75 -9L85 -7 90 -3 75 -3Z" fill="#31443d" />
+                    <path d="M-64 -5H63" stroke="#344b41" stroke-width="3" stroke-dasharray="4 5" />
+                    <g stroke="#252c28" stroke-width="2" fill="#18221f"><path d="M-32 9V19 M66 9V19" /><circle cx="-32" cy="20" r="3" /><circle cx="66" cy="20" r="3" /></g>
+                </g>
+            </svg>
+            <div class="ah-scene-label"><span>RUNWAY / 001</span><strong>Welcome to NKL.</strong></div>
+        </div>
+        <div class="ah-landing-foot"><span>DESTINATION: NIKOL</span><button type="button" data-ah-replay>↻ REPLAY LANDING</button></div>
+    </div>
+    <div class="ah-record">
+        <div class="ah-record-intro"><span class="ah-kicker">FLIGHT RECORDER / N°001</span><h3>Look how far<br />we've come.</h3><p>A little record of the places you've passed through during this visit. You can revisit any checkpoint below.</p><div class="ah-progress"><span data-ah-count>0 / @Model.Checkpoints.Count</span><small>CHECKPOINTS SEEN</small></div><div class="ah-meter" role="progressbar" aria-label="Checkpoints seen" aria-valuemin="0" aria-valuemax="@Model.Checkpoints.Count" aria-valuenow="0"><span data-ah-meter></span></div><p class="ah-note">Recorded while you browse this page, not a test of completion.</p></div>
+        <nav class="ah-log" aria-label="Flight checkpoints">
+            @foreach (var checkpoint in Model.Checkpoints)
+            {
+                <a href="#@checkpoint.SectionId" data-ah-target="@checkpoint.SectionId"><span class="ah-log-number">@checkpoint.Number</span><span class="ah-log-name">@checkpoint.Name</span><span class="ah-log-status" data-ah-seen>NOT SEEN</span><span aria-hidden="true">↗</span></a>
+            }
+        </nav>
+    </div>
+    <div class="ah-farewell">
+        <div class="ah-contact">
+            <span class="ah-kicker">ARRIVALS / KEEP IN TOUCH</span><h3>Until our next flight.</h3><p>I'm always interested in learning, creating and connecting with people who share a curiosity for technology and design.</p>
+            <div class="ah-links">
+                @if (!string.IsNullOrWhiteSpace(Model.Email))
+                {
+                    <a href="mailto:@Model.Email">Email me ↗</a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.GitHubUrl))
+                {
+                    <a href="@Model.GitHubUrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.LinkedInUrl))
+                {
+                    <a href="@Model.LinkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                }
+                @if (string.IsNullOrWhiteSpace(Model.Email) && string.IsNullOrWhiteSpace(Model.GitHubUrl) && string.IsNullOrWhiteSpace(Model.LinkedInUrl))
+                {
+                    <span class="ah-note">Contact details coming soon.</span>
+                }
+            </div>
+        </div>
+        <div class="ah-ticket"><span>FLIGHT N°001 <span>ARRIVAL STUB</span></span><div class="ah-ticket-route"><strong>CEB</strong><i aria-hidden="true">✈</i><strong>NKL</strong></div><div class="ah-ticket-name"><small>YOUR HOST</small><b>@Model.FullName</b></div><div class="ah-barcode" aria-hidden="true"></div><p>Thank you for flying with me.</p></div>
+    </div>
+    @await Html.PartialAsync("~/Pages/Components/_FeedbackPostcard.cshtml")
+    <footer class="ah-footer"><span>FLIGHT N°001 / PERSONAL PORTFOLIO</span><span>EVERY LIFE IS A JOURNEY.</span><button type="button" data-ah-top>BACK TO DEPARTURE ↑</button></footer>
+</section>

@@ -1,0 +1,95 @@
+@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.TravelStamp>
+
+<section id="travel-stamps" class="ts-section">
+    <div class="ts-sign">
+        <span class="ts-sign-icon" aria-hidden="true">✦</span>
+        <div><small>CHECKPOINT 06 / FLIGHT N°001</small><strong>TRAVEL STAMPS</strong></div>
+        <span class="ts-gate">DESK 06</span>
+    </div>
+    <div class="ts-intro">
+        <div><span class="ts-kicker">06 / MILESTONES WORTH KEEPING</span><h2>Some journeys<br />leave an <em>impression.</em></h2></div>
+        <p>Every achievement is a small reminder of how far I've come. Pick up a stamp, leave its mark in my travel journal, and discover the story behind it.</p>
+    </div>
+    <div class="ts-desk" data-ts-desk>
+        <header class="ts-desk-head">
+            <div><small>PERSONAL ARCHIVE / 06-A</small><strong>Milestone stamping desk</strong></div>
+            <div class="ts-tools"><button type="button" data-ts-sound aria-pressed="false">SOUND OFF</button><button type="button" data-ts-reset>↻ RESET</button></div>
+        </header>
+        <div class="ts-workspace">
+            <div class="ts-journal">
+                <div class="ts-paper ts-title-page">
+                    <span class="ts-page-label">FLIGHT N°001 / PERSONAL RECORD</span>
+                    <svg class="ts-emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" /><circle cx="50" cy="50" r="36" stroke-dasharray="2 4" /><ellipse cx="50" cy="50" rx="20" ry="43" /><path d="M7 50H93M16 27H84M16 73H84" /><path fill="currentColor" stroke="none" d="M50 22L55 43 78 58 78 63 55 56 55 72 63 79 50 76 37 79 45 72 45 56 22 63 22 58 45 43Z" transform="rotate(35 50 50)" /></svg>
+                    <div class="ts-journal-title">Proof of<br />the journey.</div>
+                    <p>Not every milestone makes headlines.<br />Some simply remind us to keep going.</p>
+                    <div class="ts-issue">NIKOL UBOD<br /><span>CEB / PERSONAL EDITION</span></div>
+                    <span class="ts-page-no">01</span>
+                </div>
+                <div class="ts-paper ts-collection-page">
+                    <div class="ts-page-label">ACADEMIC MILESTONES <span>02</span></div>
+                    <div class="ts-impressions">
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            var item = Model[i];
+                            <button class="ts-slot ts-ink-@item.Ink" type="button" data-ts-slot="@i" aria-label="Collect @item.Title @item.AcademicYear">
+                                <span class="ts-empty"><span class="ts-empty-cross">+</span><span>@item.AcademicYear</span><small>AWAITING IMPRESSION</small></span>
+                                <svg class="ts-impression" viewBox="0 0 160 160" aria-hidden="true">
+                                    <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="3" />
+                                    <circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" stroke-dasharray="2 3" />
+                                    <text x="80" y="40" class="ts-stamp-small">ACADEMIC MERIT</text>
+                                    <path d="M28 49H132M28 108H132" stroke="currentColor" />
+                                    <text x="80" y="73" class="ts-stamp-main">DEAN'S</text>
+                                    <text x="80" y="98" class="ts-stamp-main">LIST</text>
+                                    <text x="80" y="124" class="ts-stamp-year">@item.AcademicYear</text>
+                                    <text x="80" y="138" class="ts-stamp-tiny">@item.Code / N001</text>
+                                </svg>
+                            </button>
+                        }
+                    </div>
+                    <div class="ts-collection-footer"><span data-ts-count aria-live="polite">0 / @Model.Count COLLECTED</span><span>MORE TO COME ↗</span></div>
+                </div>
+            </div>
+            <aside class="ts-station">
+                <div class="ts-station-label">TOOLS OF THE JOURNEY <span>01–02</span></div>
+                <div class="ts-rack">
+                    @for (int i = 0; i < Model.Count; i++)
+                    {
+                        var item = Model[i];
+                        <div class="ts-tool ts-ink-@item.Ink">
+                            <button type="button" class="ts-stamp" data-ts-stamp="@i" aria-label="Stamp @item.Title @item.AcademicYear">
+                                <span class="ts-wood-handle"><i></i></span><span class="ts-wood-base"><span>@item.Code</span></span><span class="ts-rubber"></span>
+                            </button>
+                            <strong>@item.AcademicYear</strong><small data-ts-tool-label="@i">CLICK TO COLLECT</small>
+                        </div>
+                    }
+                </div>
+                <div class="ts-pad" data-ts-pad aria-hidden="true"><div class="ts-pad-lid">N°001 <span>STAMP INK</span></div><div class="ts-pad-bed"></div></div>
+                <div class="ts-instructions"><span>01 PICK UP</span><span>02 INK</span><span>03 STAMP</span></div>
+                <p class="ts-note" data-ts-status role="status">Choose a wooden stamp to begin.</p>
+            </aside>
+        </div>
+        <footer class="ts-desk-foot"><span>SELECT A COLLECTED IMPRESSION TO READ ITS STORY</span><span>PERSONAL RECORD / NOT AN OFFICIAL DOCUMENT</span></footer>
+    </div>
+    <div class="ts-next"><span>UP NEXT / CHECKPOINT 07</span><strong>OBSERVATION DECK</strong><span>↓</span></div>
+    <dialog class="ts-dialog" data-ts-dialog aria-label="Achievement details">
+        <div class="ts-dialog-inner">
+            <header><span>PERSONAL ARCHIVE / ACHIEVEMENT RECORD</span><button type="button" data-ts-close aria-label="Close achievement details">×</button></header>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var item = Model[i];
+                <article data-ts-detail="@i" hidden>
+                    <span class="ts-kicker">@item.Code / ACADEMIC RECOGNITION</span>
+                    <h3>@item.Title</h3><strong class="ts-detail-year">AY @item.AcademicYear</strong>
+                    <p>@item.Description</p>
+                    <div class="ts-certificate">
+                        <div class="ts-cert-placeholder"><span>✦</span><strong>Achievement archive</strong><small>Certificate or recognition photo not added yet.</small></div>
+                        @if (!string.IsNullOrWhiteSpace(item.CertificatePath) && PortfolioEnvironment.WebRootFileProvider.GetFileInfo(item.CertificatePath.TrimStart('~', '/')).Exists)
+                        {
+                            <img src="@Url.Content(item.CertificatePath)" alt="@item.Title recognition, academic year @item.AcademicYear" />
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </dialog>
+</section>

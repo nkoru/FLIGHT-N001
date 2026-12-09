@@ -1,0 +1,12 @@
+.git
+.vs
+**/bin
+**/obj
+**/App_Data
+**/*.jsonl
+**/*.user
+**/*.pfx
+**/*.p12
+.env*
+
+**/N001-passenger-feedback*.csv

@@ -1,0 +1,286 @@
+@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.FlightHistory>
+
+<section id="flight-history" class="fh-section">
+
+    <!-- AIRPORT SIGNAGE -->
+
+    <div class="fh-sign">
+
+        <div class="fh-sign-left">
+
+            <span class="fh-sign-icon">↗</span>
+
+            <div>
+                <small>CHECKPOINT 03 / FLIGHT N°001</small>
+                <strong>FLIGHT HISTORY</strong>
+            </div>
+
+        </div>
+
+        <span class="fh-gate">GATE 03</span>
+
+    </div>
+
+
+    <!-- SECTION INTRODUCTION -->
+
+    <div class="fh-intro">
+
+        <div>
+
+            <span class="fh-eyebrow">
+                03 / THE JOURNEY SO FAR
+            </span>
+
+            <h2>
+                Every destination<br />
+                leaves a <span>mark.</span>
+            </h2>
+
+        </div>
+
+        <p>
+            Every year represents a different chapter
+            of my journey. Explore the destinations
+            I've reached, the experiences that shaped me,
+            and the places I'm still heading towards.
+        </p>
+
+    </div>
+
+
+    <!-- MECHANICAL DEPARTURE BOARD -->
+
+    <div class="fh-board" data-fh-board>
+
+        <div class="fh-board-header">
+
+            <div class="fh-board-brand">
+
+                <svg viewBox="0 0 24 24"
+                     width="30"
+                     height="30"
+                     aria-hidden="true">
+
+                    <path fill="currentColor"
+                          d="M21 16v-2l-8-5V3.5a1.5
+                    1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19
+                    l-2 1.5V22l3.5-1 3.5 1v-1.5L13
+                    19v-5.5z" />
+
+                </svg>
+
+                <div>
+                    <h3>DEPARTURES</h3>
+                    <small>PERSONAL FLIGHT INFORMATION</small>
+                </div>
+
+            </div>
+
+            <div class="fh-board-tools">
+
+                <button type="button"
+                        data-fh-replay
+                        title="Replay board animation">
+
+                    ↻ REPLAY
+
+                </button>
+
+                <button type="button"
+                        data-fh-sound
+                        aria-pressed="false">
+
+                    SOUND OFF
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- COLUMN HEADINGS -->
+
+        <div class="fh-columns fh-grid">
+
+            <span>YEAR</span>
+
+            <span class="fh-flight-column">
+                FLIGHT
+            </span>
+
+            <span>DESTINATION</span>
+
+            <span>STATUS</span>
+
+        </div>
+
+
+        <!-- DYNAMIC FLIGHT RECORDS -->
+
+        <div class="fh-records">
+
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var flight = Model[i];
+
+                <button type="button"
+                        class="fh-row fh-grid @(i == 0 ? "active" : "")"
+                        data-fh-row="@i"
+                        aria-pressed="@(i == 0 ? "true" : "false")"
+                        aria-controls="fh-record-@i"
+                        aria-label="@($"{flight.Year}, {flight.Destination}, {flight.Status}")">
+
+                    <span class="fh-year">
+                        @flight.Year
+                    </span>
+
+                    <span class="fh-flight-column fh-number">
+                        @flight.FlightNumber
+                    </span>
+
+                    <span class="fh-destination"
+                          data-flap="@flight.Destination"
+                          aria-hidden="true">
+
+                        @flight.Destination
+
+                    </span>
+
+                    <span class="fh-status @flight.StatusTone">
+
+                        <span class="fh-status-light"></span>
+
+                        @flight.Status
+
+                    </span>
+
+                </button>
+            }
+
+        </div>
+
+
+        <div class="fh-board-footer">
+
+            <span>SELECT A FLIGHT TO EXPLORE</span>
+
+            <span>FLIGHT LOG / N°001</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- SELECTED FLIGHT RECORD -->
+
+    <div class="fh-details">
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var flight = Model[i];
+
+            <article id="fh-record-@i"
+                     class="fh-detail"
+                     data-fh-detail="@i"
+                     hidden="@(i != 0)">
+
+                <div class="fh-memory">
+
+                    <div class="fh-memory-label">
+
+                        <span>FLIGHT ARCHIVE</span>
+
+                        <span>@flight.Year</span>
+
+                    </div>
+
+                    <div class="fh-photo">
+
+                        <div class="fh-photo-placeholder">
+
+                            <span class="fh-photo-symbol">✈</span>
+
+                            <strong>@flight.Year</strong>
+
+                            <small>
+                                PERSONAL MEMORY ARCHIVE
+                            </small>
+
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(flight.PhotoPath) && PortfolioEnvironment.WebRootFileProvider.GetFileInfo(flight.PhotoPath.TrimStart('~', '/')).Exists)
+                        {
+                            <img src="@Url.Content(flight.PhotoPath)"
+                                 alt="@flight.PhotoCaption" />
+                        }
+
+                    </div>
+
+                    <p class="fh-photo-caption">
+                        @flight.PhotoCaption
+                    </p>
+
+                </div>
+
+
+                <div class="fh-story">
+
+                    <div class="fh-story-meta">
+
+                        <span>
+                            FLIGHT @flight.FlightNumber
+                        </span>
+
+                        <span>
+                            GATE @flight.Gate
+                        </span>
+
+                    </div>
+
+                    <span class="fh-story-status @flight.StatusTone">
+                        ● @flight.Status
+                    </span>
+
+                    <h3>@flight.Title</h3>
+
+                    <p>@flight.Description</p>
+
+                    <div class="fh-story-footer">
+
+                        <div>
+                            <small>ORIGIN</small>
+                            <strong>CEB</strong>
+                        </div>
+
+                        <span class="fh-route-arrow">⟶</span>
+
+                        <div>
+                            <small>DESTINATION</small>
+                            <strong>@flight.Destination</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+
+    <!-- NEXT CHECKPOINT -->
+
+    <div class="fh-next-checkpoint">
+
+        <span>UP NEXT / CHECKPOINT 04</span>
+
+        <strong>BAGGAGE CLAIM</strong>
+
+        <span>↓</span>
+
+    </div>
+
+</section>

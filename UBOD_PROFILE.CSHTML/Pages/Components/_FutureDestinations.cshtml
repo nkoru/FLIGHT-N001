@@ -1,0 +1,62 @@
+﻿@model System.Collections.Generic.IReadOnlyList<FlightN001.Models.FutureDestination>
+<section id="future-destinations" class="fd-section">
+    <header class="fd-sign"><span class="fd-sign-icon" aria-hidden="true">↗</span><div><small>CHECKPOINT 08 / FLIGHT N°001</small><strong>FUTURE DESTINATIONS</strong></div><span class="fd-gate">OPS 08</span></header>
+    <div class="fd-intro"><div><span class="fd-kicker">08 / FLIGHT PLANNING</span><h2>Still in <em>transit.</em></h2></div><p>The journey isn't finished yet. These are the destinations I'm working toward, and the little steps that will help me get there.</p></div>
+    <div class="fd-desk">
+        <header class="fd-desk-bar"><span>FLIGHT OPERATIONS / PERSONAL ROUTE PLANNER</span><span>CHART N001 · NOT FOR NAVIGATION</span></header>
+        <div class="fd-workspace">
+            <div class="fd-map-area">
+                <button class="fd-folded" type="button" data-fd-open aria-controls="fd-unfolded" aria-expanded="false"><span class="fd-folder-top">FLIGHT OPERATIONS <span>08-A</span></span><span class="fd-folder-title">PERSONAL<br />FLIGHT PLAN</span><span class="fd-folder-grid" aria-hidden="true">✈</span><span class="fd-folder-bottom">CEB / NEXT DESTINATION <b>UNFOLD CHART ↗</b></span></button>
+                <div class="fd-paper" id="fd-unfolded" data-fd-paper hidden>
+                    <div class="fd-paper-head"><div><small>N001 / PERSONAL ROUTE CHART</small><strong>THE ROUTES AHEAD</strong></div><button type="button" data-fd-fold>FOLD ×</button></div>
+                    <div class="fd-map">
+                        <svg class="fd-chart-svg" viewBox="0 0 800 470" aria-hidden="true" preserveAspectRatio="none">
+                            <defs><pattern id="fd-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a2ad96" stroke-width=".65" opacity=".5" /></pattern><pattern id="fd-micro" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#a2ad96" stroke-width=".35" opacity=".16" /></pattern></defs>
+                            <rect width="800" height="470" fill="url(#fd-micro)" />
+                            <rect width="800" height="470" fill="url(#fd-grid)" />
+                            <g fill="none" stroke="#a4ae97" stroke-width="1" opacity=".48"><path d="M-30 135Q88 33 199 66T356 44 530 62 800 22M-20 152Q84 65 198 84T364 64 534 81 820 43M-30 180Q80 91 203 105T369 88 544 101 830 68M-10 429Q80 382 170 403T330 392 480 419 650 389 820 410M-20 447Q80 401 170 421T330 414 480 439 650 410 820 433" /><circle cx="104" cy="352" r="60" /><circle cx="104" cy="352" r="92" stroke-dasharray="3 5" /><path d="M104 248V456M0 352H208" /></g>
+                            <g class="fd-routes" fill="none" stroke-linecap="round"><path data-fd-path="DEG" d="M104 352Q136 177 265 152" /><path data-fd-path="CAP" d="M104 352Q340 360 450 246" /><path data-fd-path="DEV" d="M104 352Q320 44 620 92" /><path data-fd-path="NXT" d="M104 352Q470 457 699 323" /></g>
+                            <g transform="translate(104 352)"><circle r="12" fill="#f3efde" stroke="#274637" stroke-width="2" /><circle r="5" fill="#274637" /></g>
+                            <g transform="translate(65 76)" fill="#526751" stroke="#526751"><circle r="26" fill="none" stroke-width=".8" /><path d="M0 -21L5 0L0 21L-5 0Z" fill="#526751" /><path d="M-21 0H21" /><text y="-32" text-anchor="middle" stroke="none" font-size="10">N</text></g>
+                            <g data-fd-plane transform="translate(104 352)" fill="#9b612a"><path d="M15 0L2 -3 -5 -15 -9 -15 -6 -3 -16 -5 -16 5 -6 3 -9 15 -5 15 2 3Z" stroke="#f5f0df" stroke-width=".8" /></g>
+                        </svg>
+                        <span class="fd-origin">CEB <small>YOU ARE HERE</small></span>
+                        @foreach (var route in Model)
+                        {
+                            <button type="button" class="fd-point" data-fd-select="@route.Code" aria-label="Plan route to @route.Destination" aria-pressed="false" aria-controls="fd-plan-@route.Code"><span class="fd-point-dot"></span><span class="fd-point-label"><b>@route.Code</b><small>@route.Destination</small></span></button>
+                        }
+                    </div>
+                    <div class="fd-paper-foot"><span>SCHEMATIC ROUTES / NOT TO SCALE</span><span>SELECT A WAYPOINT ↗</span></div>
+                </div>
+                <nav class="fd-route-index" aria-label="Future destinations">
+                    @foreach (var route in Model)
+                    {
+                        <button type="button" data-fd-select="@route.Code" aria-pressed="false" aria-controls="fd-plan-@route.Code"><small>@route.Number / @route.Type</small><strong>@route.Destination</strong></button>
+                    }
+                </nav>
+            </div>
+            <div class="fd-clipboard">
+                <div class="fd-clip" aria-hidden="true"></div><div class="fd-sheet">
+                <div class="fd-sheet-head"><span>FLIGHT N°001</span><span>FORM 08 / REV 01</span></div>
+                <div data-fd-empty class="fd-empty"><span class="fd-kicker">PENDING ROUTE</span><h3>Where to next?</h3><p>Unfold the chart and choose a destination to read my personal flight plan.</p><div class="fd-empty-lines" aria-hidden="true"></div><span class="fd-signature">The future is still unwritten.</span></div>
+                @foreach (var route in Model)
+                {
+                    <article id="fd-plan-@route.Code" data-fd-plan="@route.Code" hidden>
+                        <div class="fd-plan-meta"><span>@route.Number / @route.Type</span><span>@route.Status</span></div>
+                        <h3 tabindex="-1">@route.Title</h3><p>@route.Description</p>
+                        <div class="fd-check-label">PRE-FLIGHT PLAN / NEXT STEPS</div>
+                        <ol class="fd-checklist">@foreach (var step in route.Steps) {
+                            <li>@step</li>
+                        }
+                    </ol>
+                    <div class="fd-signature">@route.Note</div>
+                </article>
+            }
+            <footer class="fd-sheet-foot"><span>PERSONAL FLIGHT PLAN</span><span>CAPT. N. UBOD</span></footer>
+        </div>
+    </div>
+</div>
+<footer class="fd-desk-foot"><span data-fd-status role="status" aria-live="polite">● AWAITING ROUTE SELECTION</span><span><b data-fd-count>00</b> / @Model.Count ROUTES EXPLORED</span></footer>
+</div>
+<footer class="fd-footer"><span>UP NEXT / CHECKPOINT 09</span><strong>ARRIVAL HALL</strong><span>↓</span></footer>
+</section>

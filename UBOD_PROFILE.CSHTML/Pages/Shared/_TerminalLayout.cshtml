@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | FLIGHT N°001</title>
+
+    <meta name="description" content="Destination: Nikol — an interactive aviation-inspired personal portfolio." />
+    <meta name="theme-color" content="#171717" />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet"
+          href="~/css/terminal.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/passport.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/flight-history.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/baggage-claim.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/boarding-gate.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/travel-stamps.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/observation-deck.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/future-destinations.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/arrival-hall.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/airport-wayfinding.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/flight-experience.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/frequent-flyer.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/cabin-games.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/css/passenger-forms.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <main id="terminal">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

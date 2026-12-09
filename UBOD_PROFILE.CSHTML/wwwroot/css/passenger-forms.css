@@ -1,0 +1,41 @@
+/* FLIGHT N001 — Arrival airmail postcard and server validation states */
+.pf-postcard {
+    display: grid; grid-template-columns: .85fr 1.15fr;
+    background: #202a24; border: 1px solid #4c5a4e;
+    margin: 36px 0 30px; min-width: 0;
+}
+.pf-postcard-intro {
+    position: relative; padding: clamp(24px,4vw,52px);
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    min-width: 0; color: #f2eddf;
+    background: repeating-linear-gradient(140deg,transparent 0 14px,rgba(255,255,255,.015) 14px 15px), #26372c;
+}
+.pf-postcard-intro h3 { font-family: var(--font-heading); font-size: clamp(30px,3.8vw,54px); line-height: 1.04; letter-spacing: -.05em; margin: 20px 0; }
+.pf-postcard-intro p { max-width: 32ch; font-size: 14px; line-height: 1.7; color: #d5dacf; }
+.pf-postcard-intro > small { margin-top: 20px; font-size: 12px; line-height: 1.65; color: #c0c9bd; }
+.pf-postmark { width: 98px; aspect-ratio: 1; border: 2px solid #c9b16b; outline: 1px dashed #c9b16b; outline-offset: -8px; border-radius: 50%; transform: rotate(-12deg); display: grid; place-content: center; text-align: center; gap: 3px; margin-top: 22px; color: #dfc577; font: 9px var(--font-mono); }
+.pf-postmark b { font-size: 27px; line-height: 1; }
+.pf-form { padding: clamp(22px,4vw,48px); background: #f0ead7; color: #26362c; min-width: 0; border: 6px solid transparent; border-image: repeating-linear-gradient(135deg,#456652 0 14px,#f0ead7 14px 28px,#b99357 28px 42px,#f0ead7 42px 56px) 6; }
+.pf-address { display:flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; border-bottom: 1px dashed #a59f8c; margin-bottom: 20px; font: 10px var(--font-mono); letter-spacing: .08em; }
+.pf-form label:not(.pf-star), .pf-form legend { display:block; font: 11px var(--font-mono); letter-spacing: .05em; font-weight: 600; margin-bottom: 8px; }
+.pf-form input[type=text], .pf-form textarea { display:block; width:100%; color: #20382a; background: rgba(255,255,255,.22); border:1px solid #aaa992; border-radius: 0; padding:12px; font: 15px var(--font-body, sans-serif); box-sizing: border-box; }
+.pf-form textarea { resize: vertical; min-height: 104px; }
+.pf-rating { border:0; padding:0; margin: 20px 0; min-width:0; }
+.pf-stars { display:flex; flex-wrap:wrap; gap:6px; }
+.pf-star { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width:44px; min-height:44px; border:1px solid #b7b39f; background:#e6dfcd; color:#726e5d; cursor:pointer; }
+.pf-star input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.pf-star span { font-size:23px; line-height:1; }
+.pf-star small { font: 10px var(--font-mono); }
+.pf-star.is-rated { background:#284637; border-color:#284637; color:#f5d16d; }
+.pf-star:focus-within, .pf-form input:focus-visible, .pf-form textarea:focus-visible, .pf-send:focus-visible { outline: 2px solid #87702c; outline-offset: 3px; }
+.pf-count { text-align:right; font:10px var(--font-mono); color:#666352; padding-top:6px; }
+.pf-send { margin-top:16px; padding:14px 16px; display:flex; justify-content:space-between; gap:10px; align-items:center; width:100%; background:#284637; border:1px solid #284637; color:#f4eedb; font: 600 12px var(--font-mono); cursor:pointer; }
+.pf-send:hover { background:#172b20; }
+.pf-send:disabled { opacity:.6; cursor:wait; }
+#pf-status { min-height:1.4em; margin-top:12px; font-size:13px; line-height:1.5; }
+#boarding-message.pf-error, #pf-status.pf-error { color:#9b3027; font-weight:600; }
+.pf-receipt { border:1px dashed #52715c; padding:14px; margin-top:12px; color:#284637; display:grid; gap:6px; }
+.pf-receipt[hidden] { display:none; }
+.pf-receipt span, .pf-receipt strong { font: 600 11px var(--font-mono); overflow-wrap:anywhere; }
+.pf-receipt small { font-size:11px; }
+@media(max-width:780px) { .pf-postcard { grid-template-columns:1fr; } }
